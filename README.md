@@ -27,3 +27,6 @@ Active capstone and personal project repositories remain private to protect secu
 
 ## License
 MIT License — free to fork, modify, and adapt for coursework or personal projects.
+
+## Last Verified
+- **2026-12-10:** Live guide at [https://rabell.me/capstone-liaison/](https://rabell.me/capstone-liaison/) verified (HTTP 200, all four section anchors and SVG diagram rendering cleanly).
