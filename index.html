@@ -880,6 +880,18 @@
       color: #ecfdf5;
     }
 
+    .copy-btn-subtle {
+      background: var(--surface-warm);
+      border-color: var(--border-strong);
+      color: var(--brand);
+    }
+
+    .copy-btn-subtle:hover {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-hover);
+    }
+
     .file-link {
       font-family: var(--mono);
       font-size: 0.81rem;
@@ -1017,7 +1029,8 @@
       font-family: var(--mono);
       font-size: 0.84rem;
       line-height: 1.5;
-      white-space: pre;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
     }
 
     .code-shell pre {
@@ -1107,7 +1120,7 @@
     }
 
     .what-happened {
-      margin: 0 0 0.9rem;
+      margin: 0.9rem 0 0;
       padding: 0.72rem 0.95rem;
       background: var(--bg-alt);
       border: 1px solid var(--border-strong);
@@ -1203,7 +1216,12 @@
     /* Responsive Breakpoints (Covers 200% zoom 640px, 390px, and 320px narrow mobile) */
     @media (max-width: 880px) {
       section[id] {
-        scroll-margin-top: 7.75rem;
+        scroll-margin-top: 7.25rem;
+      }
+
+      .topbar-inner {
+        padding: 0.45rem 1rem;
+        gap: 0.4rem 0.75rem;
       }
 
       .hero-grid,
@@ -1218,9 +1236,23 @@
       nav[aria-label="Page sections"] {
         order: 3;
         width: 100%;
-        padding-top: 0.45rem;
+        padding-top: 0.35rem;
         border-top: 1px solid var(--border);
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        white-space: nowrap;
         gap: 0.25rem 0.85rem;
+        font-size: 0.84rem;
+      }
+
+      nav[aria-label="Page sections"]::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-num {
+        display: none;
       }
     }
 
@@ -1230,7 +1262,7 @@
       }
 
       .topbar-inner {
-        padding: 0.55rem 0.9rem;
+        padding: 0.4rem 0.9rem;
       }
 
       .diagram-card,
@@ -1428,7 +1460,7 @@
 
             <rect x="525" y="25" width="220" height="76" rx="8" fill="#ffffff" stroke="#185c47" stroke-width="2" />
             <text x="635" y="53" text-anchor="middle" fill="#141b24" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">
-              2. Repo Planner (e.g., Devin)
+              2. Repo Planner (VS Code)
             </text>
             <text x="635" y="73" text-anchor="middle" fill="#515e6f" font-size="11.5" font-family="system-ui, sans-serif">
               Inspects state &amp; plans edits
@@ -1437,7 +1469,7 @@
 
             <rect x="15" y="239" width="220" height="76" rx="8" fill="#ffffff" stroke="#854808" stroke-width="2" />
             <text x="125" y="267" text-anchor="middle" fill="#141b24" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">
-              3. Reviewer (e.g., VAL)
+              3. Reviewer (2nd Chat Tab)
             </text>
             <text x="125" y="287" text-anchor="middle" fill="#515e6f" font-size="11.5" font-family="system-ui, sans-serif">
               Challenges assumptions &amp; scope
@@ -1541,14 +1573,14 @@
               </span>
               <h3>Central Coordinator</h3>
             </div>
-            <span class="tool-hint">Any chat tab (e.g., Gemini)</span>
+            <span class="tool-hint">Free chat (e.g., Gemini / ChatGPT)</span>
           </div>
           <p>
             Turns messy bug reports or Slack threads into tidy handoff notes, assigns a quick ID like
             <code>TRIAGE-001</code>, and splits <code>GIVEN</code> facts from <code>ASSUMED</code> guesses.
           </p>
           <div class="next-action">
-            <strong>Which chat to open next:</strong> Copy its 6-line note &rarr; paste into <strong>Repo Planner (Role 2)</strong> if files are unverified, or <strong>Local Executor (Role 4)</strong> if paths are already confirmed.
+            <strong>Which chat to open next:</strong> Copy its 6-line note &rarr; paste into <strong>Repo Planner (Role 2)</strong> if files are unverified, or <strong>Local Executor (Role 4)</strong> once <code>ASSUMED</code> is empty.
           </div>
           <div class="role-actions">
             <button id="copy-role-1" class="copy-btn" type="button" data-copy-target="prompt-role-1">Copy Role 1 Prompt</button>
@@ -1577,7 +1609,7 @@ You do not have direct access to other AI tools or the user's private repositori
               </span>
               <h3>Repository Planner</h3>
             </div>
-            <span class="tool-hint">Repo tool (e.g., Devin)</span>
+            <span class="tool-hint">Repo editor (e.g., VS Code Copilot)</span>
           </div>
           <p>
             Checks every assumption against your real branch, filenames, and test suite first—and stops with a
@@ -1611,14 +1643,14 @@ You do not have direct access to other AI tools or the user's private repositori
               </span>
               <h3>Independent Reviewer</h3>
             </div>
-            <span class="tool-hint">Reasoning tab (e.g., VAL)</span>
+            <span class="tool-hint">2nd chat tab (e.g., Claude / Gemini)</span>
           </div>
           <p>
             Pokes holes in weak assumptions, spots missing edge cases or scope creep, and makes sure your
             definition of done relies on real tests rather than guesswork.
           </p>
           <div class="next-action">
-            <strong>Which chat to open next:</strong> If risks are cleared, paste the final note into <strong>Local Executor (Role 4)</strong>; if it spots a flaw, loop back to <strong>Coordinator (Role 1)</strong> or <strong>Repo Planner (Role 2)</strong>.
+            <strong>Which chat to open next:</strong> Once <code>ASSUMED</code> is empty and risks are cleared, paste into <strong>Local Executor (Role 4)</strong>; if it spots a flaw, loop back to <strong>Coordinator (Role 1)</strong> or <strong>Repo Planner (Role 2)</strong>.
           </div>
           <div class="role-actions">
             <button id="copy-role-3" class="copy-btn" type="button" data-copy-target="prompt-role-3">Copy Role 3 Prompt</button>
@@ -1645,14 +1677,14 @@ You do not have direct access to other AI tools or the user's private repositori
               </span>
               <h3>Local Executor &amp; Verifier</h3>
             </div>
-            <span class="tool-hint">Local IDE (e.g., Antigravity)</span>
+            <span class="tool-hint">Local IDE (e.g., VS Code / Terminal)</span>
           </div>
           <p>
             Applies only the approved steps inside your local workspace, leaves unrelated files untouched, and
             proves the fix with raw test output and <code>git diff --stat</code>.
           </p>
           <div class="next-action">
-            <strong>Which chat to open next:</strong> Stop if tests pass, the diff matches your RMIT rubric, and you understand every line—commit yourself. If tests fail, paste the error back to <strong>Coordinator (Role 1)</strong>.
+            <strong>Before pasting into Role 4:</strong> Check that <code>ASSUMED</code> is empty (all guesses verified in <code>GIVEN</code>). <strong>Next:</strong> If tests pass and match your RMIT rubric, commit yourself; if tests fail, paste the error back to <strong>Coordinator (Role 1)</strong>.
           </div>
           <div class="role-actions">
             <button id="copy-role-4" class="copy-btn" type="button" data-copy-target="prompt-role-4">Copy Role 4 Prompt</button>
@@ -1681,7 +1713,7 @@ You do not have direct access to other AI tools or the user's private repositori
             <span class="verb-pill">1. Copy</span> Verified facts from the last AI reply into <code>GIVEN</code>.
           </div>
           <div class="packet-step">
-            <span class="verb-pill is-edit">2. Edit Yourself</span> Fix wrong guesses in <code>ASSUMED</code> and tighten <code>DONE WHEN</code>.
+            <span class="verb-pill is-edit">2. Edit Yourself</span> Fix guesses in <code>ASSUMED</code>—and make sure <code>ASSUMED</code> is cleared before Role 4.
           </div>
           <div class="packet-step">
             <span class="verb-pill is-paste">3. Paste Into</span> The next role tab (Planner, Reviewer, or Local Executor).
@@ -1724,7 +1756,7 @@ TASK:
               <span class="trace-step-pill">Step 1 &rarr; Paste into Repo Planner (Role 2)</span>
               <h3>Check which file actually writes the CSV</h3>
             </div>
-            <button id="copy-example-1" class="copy-btn" type="button" data-copy-target="example-packet-1">Copy Step 1</button>
+            <button id="copy-example-1" class="copy-btn copy-btn-subtle" type="button" data-copy-target="example-packet-1">Copy Step 1</button>
           </div>
           <div class="handoff-meta">
             <div class="handoff-meta-box">
@@ -1740,11 +1772,6 @@ TASK:
               <strong>Repo Planner (Role 2)</strong> to check the guessed file path read-only.
             </div>
           </div>
-          <div class="what-happened">
-            <strong>What happened:</strong> The Repo Planner checked the repo and reported back that
-            <code>src/routes/export.py</code> didn't exist—the real helper was <code>src/export/csv_writer.py</code>,
-            with existing tests in <code>tests/test_export.py</code>. Zero wasted edits.
-          </div>
           <pre id="example-packet-1">ID: TRIAGE-001
 ROLE: PLANNER
 DONE WHEN: Exact export handler path, encoding behavior, and a minimal fix plan are verified.
@@ -1754,6 +1781,11 @@ ASSUMED:
 - Export logic lives in src/routes/export.py and uses Python's csv module without utf-8-sig.
 TASK:
 - Inspect src/routes/export.py and existing export tests. Do not edit files; report verified paths and a 3-step fix plan.</pre>
+          <div class="what-happened">
+            <strong>What happened:</strong> The Repo Planner checked the repo and reported back that
+            <code>src/routes/export.py</code> didn't exist—the real helper was <code>src/export/csv_writer.py</code>,
+            with existing tests in <code>tests/test_export.py</code>. Zero wasted edits.
+          </div>
         </article>
 
         <article class="trace-card">
@@ -1762,7 +1794,7 @@ TASK:
               <span class="trace-step-pill">Step 2 &rarr; Paste into Reviewer (Role 3)</span>
               <h3>Sanity-check risks and test coverage</h3>
             </div>
-            <button id="copy-example-2" class="copy-btn" type="button" data-copy-target="example-packet-2">Copy Step 2</button>
+            <button id="copy-example-2" class="copy-btn copy-btn-subtle" type="button" data-copy-target="example-packet-2">Copy Step 2</button>
           </div>
           <div class="handoff-meta">
             <div class="handoff-meta-box">
@@ -1778,10 +1810,6 @@ TASK:
               <strong>Reviewer (Role 3)</strong> to check if changing encoding could break anything else.
             </div>
           </div>
-          <div class="what-happened">
-            <strong>What happened:</strong> The Reviewer confirmed <code>utf-8-sig</code> fixes Excel while flagging
-            that we should add a regression test with accented characters and verify the response header.
-          </div>
           <pre id="example-packet-2">ID: TRIAGE-002
 ROLE: REVIEWER
 DONE WHEN: Risks and objective test gates are confirmed for the proposed utf-8-sig fix.
@@ -1792,6 +1820,10 @@ ASSUMED:
 - Adding utf-8-sig BOM will not break existing API consumers.
 TASK:
 - Check for hidden regressions and confirm whether pytest + header assertion is sufficient.</pre>
+          <div class="what-happened">
+            <strong>What happened:</strong> The Reviewer confirmed <code>utf-8-sig</code> fixes Excel while flagging
+            that we should add a regression test with accented characters and verify the response header—clearing the last <code>ASSUMED</code> item before editing.
+          </div>
         </article>
 
         <article class="trace-card">
@@ -1800,7 +1832,7 @@ TASK:
               <span class="trace-step-pill">Step 3 &rarr; Paste into Local Executor (Role 4)</span>
               <h3>Make the tiny edit and prove it passes</h3>
             </div>
-            <button id="copy-example-3" class="copy-btn" type="button" data-copy-target="example-packet-3">Copy Step 3</button>
+            <button id="copy-example-3" class="copy-btn copy-btn-subtle" type="button" data-copy-target="example-packet-3">Copy Step 3</button>
           </div>
           <div class="handoff-meta">
             <div class="handoff-meta-box">
@@ -1809,7 +1841,7 @@ TASK:
             </div>
             <div class="handoff-meta-box">
               <span class="meta-tag">2. Add or correct yourself</span>
-              Confirm your local git branch is clean and write the exact 3 steps under <code>TASK</code>.
+              Confirm <code>ASSUMED</code> is empty, your local git branch is clean, and list the exact 3 steps under <code>TASK</code>.
             </div>
             <div class="handoff-meta-box">
               <span class="meta-tag">3. Paste into</span>
@@ -1825,6 +1857,12 @@ TASK:
 - Step 1: Update encoding in src/export/csv_writer.py to "utf-8-sig".
 - Step 2: Add a non-ASCII regression test in tests/test_export.py.
 - Step 3: Run pytest and git diff --stat (do not commit or push).</pre>
+          <div class="what-happened">
+            <strong>What happened (proof before commit):</strong> Local Executor returned passing <code>pytest</code>
+            output (including accented-character CSV download coverage) and <code>git diff --stat</code> showing only
+            <code>src/export/csv_writer.py</code> and <code>tests/test_export.py</code> changed. You inspect the diff
+            yourself and verify it against your RMIT rubric before running <code>git commit</code>.
+          </div>
         </article>
       </div>
     </section>
