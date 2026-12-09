@@ -5,7 +5,7 @@
 Live guide: [https://rabell.me/capstone-liaison/](https://rabell.me/capstone-liaison/)
 
 ## What This Is
-A practical, zero-cost copy-paste workflow built for RMIT students and capstone teams working on a budget. **The golden rule: you move the text; the roles do not talk to each other.** Instead of paying for automated multi-bot tools—or letting AI tabs pass unverified guesses straight into ten broken files—you keep separate chat, repo-planning, review, and local IDE tabs open, copy short 6-line notes between them, and check finished changes against your RMIT rubric before running `git commit`.
+A practical, zero-cost copy-paste workflow built for students and capstone teams working on a budget. **The golden rule: you move the text; the roles do not talk to each other.** Instead of paying for automated multi-bot tools—or letting AI tabs pass unverified guesses straight into ten broken files—you keep separate chat, repo-planning, review, and local IDE tabs open, copy short 6-line notes between them, and check finished changes against your assignment rubric before running `git commit`.
 
 ## Repository Layout
 - `index.html` — Student-friendly how-to guide with one-click copy prompts, a "Which tab do I paste into?" decision table, hub-and-spoke diagram, and a worked bug walkthrough.
