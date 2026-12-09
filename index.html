@@ -101,7 +101,7 @@
     }
     h3 {
       font-size: 1.05rem;
-      margin: 1.1rem 0 0.4rem;
+      margin: 1.25rem 0 0.4rem;
     }
     figure {
       margin: 1.5rem 0;
@@ -115,15 +115,9 @@
       font-size: 0.9rem;
       color: var(--muted);
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
       gap: 1rem;
       margin-top: 1rem;
     }
@@ -131,7 +125,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 1rem 1.1rem;
+      padding: 1rem 1.15rem;
     }
     .card h3 { margin-top: 0; font-size: 1rem; }
     .card a { color: var(--accent); font-weight: 600; font-size: 0.9rem; }
@@ -223,7 +217,7 @@
         assumption into ten broken files.
       </p>
       <p>
-        <strong>Capstone Liaison</strong> treats the protocol (the message format and rules) separately from
+        <strong>Capstone Liaison</strong> separates the protocol (the message format and rules) from
         the harness (the runtime moving messages). <strong>You are the harness.</strong> Every prompt,
         assumption, and verification check passes through your clipboard. Nothing executes or merges without
         your eyes on it.
@@ -231,10 +225,10 @@
 
       <figure>
         <svg viewBox="0 0 760 340" width="100%" height="auto" role="img" aria-labelledby="svg-title svg-desc">
-          <title id="svg-title">Hub-and-spoke diagram with the human operator at the centre of three specialist AI roles and deterministic checks</title>
+          <title id="svg-title">Hub-and-spoke diagram with the human operator at the centre of four specialist AI roles</title>
           <desc id="svg-desc">
-            Four outer boxes represent Coordinator, Repository Planner, Independent Reviewer, and Local Deterministic Checks.
-            Bidirectional arrows connect each outer box exclusively to a central box labelled Accountable Human Relay.
+            Four outer boxes represent Coordinator, Repo Planner, Reviewer, and Local Executor plus Deterministic Checks.
+            Bidirectional arrows connect each outer box exclusively to a central box labelled You (Human Relay).
             Dashed lines indicate that agents never communicate directly with each other.
           </desc>
           <defs>
@@ -249,7 +243,7 @@
             No direct agent-to-agent channel — human is the sole transport
           </text>
           <text x="380" y="297" text-anchor="middle" fill="#64748b" font-size="11" font-family="system-ui, sans-serif">
-            No autonomous commits — non-AI tests decide acceptance
+            No autonomous commits — local deterministic gates decide acceptance
           </text>
 
           <rect x="255" y="125" width="250" height="90" rx="10" fill="#0f4c81" />
@@ -275,167 +269,4 @@
           <rect x="525" y="25" width="210" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
           <text x="630" y="53" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">
             2. Repo Planner (e.g., Devin)
-          </text>
-          <text x="630" y="73" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
-            Checks real files &amp; drafts steps
-          </text>
-          <line x1="550" y1="101" x2="475" y2="125" stroke="#0f4c81" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
-
-          <rect x="25" y="239" width="210" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
-          <text x="130" y="267" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">
-            3. Reviewer (e.g., VAL)
-          </text>
-          <text x="130" y="287" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
-            Finds blind spots &amp; scope traps
-          </text>
-          <line x1="210" y1="239" x2="285" y2="215" stroke="#0f4c81" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
-
-          <rect x="525" y="239" width="210" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
-          <text x="630" y="267" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">
-            4. Local Deterministic Gates
-          </text>
-          <text x="630" y="287" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
-            Unit tests, linters &amp; git diff
-          </text>
-          <line x1="550" y1="239" x2="475" y2="215" stroke="#0f4c81" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
-        </svg>
-        <figcaption>
-          <strong>Figure 1:</strong> Every tool sees only the packet you paste into it. Models are interchangeable;
-          the human relay and local test suite remain constant.
-        </figcaption>
-      </figure>
-    </section>
-
-    <!-- 2. HOW TO MODIFY EACH TOOL -->
-    <section id="setup" aria-labelledby="setup-heading">
-      <h2 id="setup-heading">2. How to Configure Each Role (Raw Templates)</h2>
-      <p>
-        You do not need custom APIs to run this. Paste one role instruction into each AI tool you use so
-        every model knows its exact job and where to stop.
-      </p>
-
-      <div class="grid-3">
-        <article class="card">
-          <h3>Modify Gemini (Coordinator)</h3>
-          <p>
-            Configure your primary chat assistant to format copy-paste handoffs, assign a short thread ID
-            (e.g., <code>BUG-001</code>), and strictly separate <strong>GIVEN</strong> (confirmed facts) from
-            <strong>ASSUMED</strong> (things to verify).
-          </p>
-          <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/01-coordinator.md">Open templates/01-coordinator.md &rarr;</a>
-        </article>
-
-        <article class="card">
-          <h3>Modify Devin (Repo Planner)</h3>
-          <p>
-            Configure your codebase-connected agent to run a <strong>read-only inspection first</strong>.
-            Require it to report actual branch names, file paths, and existing tests—and stop before
-            editing code until you approve the plan.
-          </p>
-          <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/02-grounding-planner.md">Open templates/02-grounding-planner.md &rarr;</a>
-        </article>
-
-        <article class="card">
-          <h3>Modify VAL (Devil's Advocate)</h3>
-          <p>
-            Use a low-cost or unmetered reasoning model to stress-test your plan before building. Ask it
-            to spot unstated assumptions, security risks, or places where a non-specialist reader would get lost.
-          </p>
-          <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/03-reviewer.md">Open templates/03-reviewer.md &rarr;</a>
-        </article>
-      </div>
-
-      <h3>The Copy-Paste Handoff Packet</h3>
-      <p>
-        Every message you move between tools uses the same plain-text structure
-        (<a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/04-handoff-packet.txt"><code>templates/04-handoff-packet.txt</code></a>):
-      </p>
-      <pre>ID: &lt;SHORT-TAG-001&gt;
-ROLE: &lt;COORDINATOR | PLANNER | REVIEWER&gt;
-DONE WHEN: &lt;One clear acceptance condition&gt;
-GIVEN:
-- &lt;Verified facts only — file paths, error logs, user requirements&gt;
-ASSUMED:
-- &lt;Guesses or defaults that the receiving tool must verify first&gt;
-TASK:
-- &lt;Exact bounded action to perform, plus where to stop&gt;</pre>
-    </section>
-
-    <!-- 3. SYNTHETIC WORKED EXAMPLE -->
-    <section id="example" aria-labelledby="example-heading">
-      <h2 id="example-heading">3. Worked Example (Synthetic Trace)</h2>
-      <div class="callout">
-        <strong>Privacy boundary:</strong> The example below is synthetic. Never paste API keys,
-        student credentials, or confidential project data into external AI tools.
-      </div>
-
-      <div class="trace-step">
-        <span class="badge">Step 1 · ID: CFG-001 · Grounding in Repo Planner</span>
-        <h3>Verify assumptions before writing code</h3>
-        <pre>ID: CFG-001
-ROLE: PLANNER
-DONE WHEN: Confirm whether an expiry validator already exists before proposing edits.
-GIVEN:
-- Goal: Fail static site builds if any banner in config/notices.json has a past expiresAt date.
-ASSUMED:
-- Default branch is main and scripts/ has no date-checking helper yet.
-TASK:
-- Inspect config/notices.json and scripts/. Report findings only; do not edit files.</pre>
-      </div>
-
-      <div class="trace-step">
-        <span class="badge">Step 2 · ID: CFG-002 · Human Narrows the Plan</span>
-        <h3>Catch duplicate work early</h3>
-        <p>
-          The planner reports that <code>scripts/validate.js</code> already exists and checks JSON syntax.
-          Because you separated <code>GIVEN</code> from <code>ASSUMED</code>, you avoid creating a duplicate
-          script and approve a two-file change instead.
-        </p>
-      </div>
-
-      <div class="trace-step">
-        <span class="badge">Step 3 · ID: CFG-003 · Deterministic Local Gate</span>
-        <h3>Accept changes via tests, not model confidence</h3>
-        <pre>$ node --test tests/validate.test.js
-✔ accepts notice with future expiresAt date (4.1ms)
-✔ rejects notice with past expiresAt date with exit code 1 (2.8ms)
-# pass 2 / fail 0</pre>
-      </div>
-    </section>
-
-    <!-- 4. GOVERNANCE & LIMITS -->
-    <section id="limits" aria-labelledby="limits-heading">
-      <h2 id="limits-heading">4. Governance, Academic Integrity &amp; Limits</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Question</th>
-            <th>How This Protocol Handles It</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Who is accountable for faulty output?</strong></td>
-            <td>The human operator, unconditionally. No agent has autonomous commit or merge rights.</td>
-          </tr>
-          <tr>
-            <td><strong>Does this align with RMIT academic integrity?</strong></td>
-            <td>Yes—when used within course rules, every prompt and revision is explicitly logged by ID, making AI assistance transparent and auditable rather than hidden.</td>
-          </tr>
-          <tr>
-            <td><strong>What is the main limitation?</strong></td>
-            <td>Human copy-pasting is intentionally slower than automated pipelines. It trades high-volume throughput for zero infrastructure cost, quota control, and clear human oversight.</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <footer>
-      <p>
-        Maintained by <a href="/">Ra Bell</a> ·
-        <a href="https://github.com/s4179001/capstone-liaison">Source &amp; Raw Templates (MIT License)</a>
-      </p>
-    </footer>
-  </main>
-</body>
-</html>
+          </text
