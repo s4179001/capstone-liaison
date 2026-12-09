@@ -1,0 +1,9 @@
+ID: <TAG-001>
+ROLE: <COORDINATOR | PLANNER | REVIEWER>
+DONE WHEN: <Single objective condition that completes this step>
+GIVEN:
+- <Confirmed facts only>
+ASSUMED:
+- <Unverified guesses to check first>
+TASK:
+- <Exact bounded step to perform, plus stop condition>
