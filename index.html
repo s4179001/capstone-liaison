@@ -3,227 +3,946 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Capstone Liaison — Copy-Paste Multi-Agent Triage Protocol</title>
-  <meta name="description" content="A copy-paste multi-agent triage protocol designed for RMIT students. Plain-language how-to guide and forkable prompt templates." />
+  <title>Capstone Liaison — Copy-Paste AI Teamwork for RMIT Students</title>
+  <meta name="description" content="Use four free-tier AI tools like a coordinated engineering team—without paid orchestration frameworks or losing control of your capstone repo." />
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --border: #cbd5e1;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --text: #0f172a;
+      --text-secondary: #334155;
       --muted: #475569;
       --accent: #0f4c81;
-      --accent-soft: #e0f2fe;
+      --accent-hover: #0b3a63;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --success: #047857;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
       --warn-bg: #fffbeb;
-      --warn-border: #f59e0b;
+      --warn-border: #fcd34d;
+      --warn-text: #78350f;
+      --code-bg: #0f172a;
+      --code-text: #f1f5f9;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.03);
+      --radius: 12px;
+      --radius-sm: 8px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
     * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       font-family: var(--sans);
       color: var(--text);
       background: var(--bg);
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    main {
-      max-width: 52rem;
-      margin: 0 auto;
-      padding: 2.5rem 1.25rem 4rem;
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
-    header {
+
+    /* Sticky Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 1.75rem;
-      margin-bottom: 2.5rem;
     }
-    .top-bar {
+
+    .topbar-inner {
+      max-width: 66rem;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    nav[aria-label="Page sections"] {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    nav[aria-label="Page sections"] a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.2rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    nav[aria-label="Page sections"] a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.42rem 0.85rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .gh-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 66rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding-bottom: 2.5rem;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      margin: 0 0 1rem;
+      max-width: 22ch;
+    }
+
+    .lead {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      margin: 0 0 1.65rem;
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.65rem 1.25rem;
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.65rem 1.15rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn-link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      padding: 0.4rem 0.2rem;
+    }
+
+    .btn-link:hover {
+      text-decoration: underline;
+    }
+
+    .facts-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .fact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .fact-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .fact-item span {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .loop-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin: 0 0 0.75rem;
+    }
+
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .step-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.2rem;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .step-tile h2,
+    .step-tile h3 {
+      font-size: 1rem;
+      margin: 0 0 0.35rem;
+      line-height: 1.35;
+      border: 0;
+      padding: 0;
+    }
+
+    .step-tile p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Sections */
+    section[id] {
+      scroll-margin-top: 5.25rem;
+      margin-bottom: 3.75rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.35rem;
+    }
+
+    h2 {
+      font-size: clamp(1.38rem, 2.4vw, 1.72rem);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin: 0 0 0.5rem;
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--text-secondary);
+      max-width: 64ch;
+      font-size: 1rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--surface-subtle);
+      color: var(--text);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+    }
+
+    /* Comparison Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+
+    .compare-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .compare-card.is-recommended {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border-color: var(--accent-border);
+    }
+
+    .compare-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--muted);
+    }
+
+    .compare-card.is-recommended .tag-label {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .compare-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .compare-card li + li {
+      margin-top: 0.45rem;
+    }
+
+    /* Diagram Figure */
+    .diagram-card {
+      margin: 1.5rem 0 0;
+      padding: 1.35rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+    }
+
+    .diagram-card figcaption {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Role Setup Cards */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.25rem;
+    }
+
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .role-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .role-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .role-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .tool-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.2rem 0.55rem;
+      white-space: nowrap;
+    }
+
+    .role-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .role-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 0.25rem;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .copy-btn.is-copied {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .copy-btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+    }
+
+    .copy-btn-dark:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .copy-btn-dark.is-copied {
+      background: #064e3b;
+      border-color: #34d399;
+      color: #ecfdf5;
+    }
+
+    .file-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .file-link:hover {
+      text-decoration: underline;
+    }
+
+    details.prompt-preview {
+      border-top: 1px solid var(--border);
+      padding-top: 0.7rem;
+      min-width: 0;
+    }
+
+    details.prompt-preview summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      user-select: none;
+    }
+
+    details.prompt-preview summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.prompt-preview summary::before {
+      content: "▸";
+      font-size: 0.8rem;
+      transition: transform 0.15s ease;
+    }
+
+    details.prompt-preview[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    details.prompt-preview summary:hover {
+      color: var(--accent);
+    }
+
+    details.prompt-preview pre {
+      margin-top: 0.65rem;
+    }
+
+    /* Code Blocks with Header */
+    .packet-panel {
+      margin-top: 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .packet-panel h3 {
+      margin: 0 0 0.4rem;
+    }
+
+    .packet-panel > p {
+      margin: 0 0 1rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .code-shell {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      background: var(--code-bg);
+      max-width: 100%;
+    }
+
+    .code-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.6rem 0.9rem;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+    }
+
+    .code-label {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    a.code-label:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    pre {
+      margin: 0;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem;
+      overflow-x: auto;
+      max-width: 100%;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      white-space: pre;
+    }
+
+    .code-shell pre {
+      border-radius: 0;
+    }
+
+    details.prompt-preview pre {
+      border-radius: var(--radius-sm);
+    }
+
+    /* Worked Example Walkthrough */
+    .trace-list {
+      display: grid;
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+
+    .trace-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .trace-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+
+    .trace-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .trace-step-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+
+    .trace-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .trace-card p {
+      margin: 0 0 0.85rem;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .what-happened {
+      margin: 0 0 0.85rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Governance & Limits */
+    .notice-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      font-size: 0.94rem;
+      color: var(--warn-text);
+      margin: 1rem 0 1.35rem;
+    }
+
+    .notice-box strong {
+      color: #451a03;
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 34rem;
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.75rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
+      gap: 0.75rem 1.25rem;
     }
-    .back-link {
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-decoration: none;
-    }
-    .back-link:hover { color: var(--accent); text-decoration: underline; }
-    .fork-btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0.45rem 0.95rem;
-      border-radius: 6px;
-    }
-    .fork-btn:hover { opacity: 0.92; }
-    h1 {
-      font-size: clamp(1.75rem, 3.5vw, 2.3rem);
-      line-height: 1.2;
-      margin: 0 0 0.75rem;
-    }
-    .lead {
-      font-size: 1.1rem;
-      color: var(--muted);
-      margin: 0 0 1.25rem;
-    }
-    .contract {
+
+    .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
-      font-size: 0.875rem;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.75rem 1rem;
+      gap: 0.5rem 1rem;
     }
-    nav[aria-label="Page sections"] {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-    }
-    nav[aria-label="Page sections"] a {
+
+    footer a {
       color: var(--accent);
-      margin-right: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
       text-decoration: underline;
     }
-    section { margin-bottom: 3rem; }
-    h2 {
-      font-size: 1.38rem;
-      margin: 0 0 0.75rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.35rem;
+
+    @media (max-width: 720px) {
+      main {
+        padding: 1.75rem 1rem 3.5rem;
+      }
+
+      .facts-bar,
+      .steps-strip,
+      .compare-grid,
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .diagram-card {
+        padding: 0.9rem;
+      }
+
+      nav[aria-label="Page sections"] {
+        order: 3;
+        width: 100%;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--border);
+        gap: 0.4rem 0.9rem;
+      }
     }
-    h3 {
-      font-size: 1.05rem;
-      margin: 1.25rem 0 0.4rem;
-    }
-    figure {
-      margin: 1.5rem 0;
-      padding: 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    figcaption {
-      margin-top: 0.75rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1rem 1.15rem;
-    }
-    .card h3 { margin-top: 0; font-size: 1rem; }
-    .card a { color: var(--accent); font-weight: 600; font-size: 0.9rem; }
-    .trace-step {
-      border-left: 3px solid var(--accent);
-      padding: 0.4rem 0 0.4rem 1rem;
-      margin: 1.25rem 0;
-    }
-    .badge {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      margin-bottom: 0.35rem;
-    }
-    pre {
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 1rem;
-      border-radius: 6px;
-      overflow-x: auto;
-      font-family: var(--mono);
-      font-size: 0.84rem;
-      line-height: 1.45;
-    }
-    .callout {
-      background: var(--warn-bg);
-      border-left: 4px solid var(--warn-border);
-      padding: 0.85rem 1rem;
-      font-size: 0.92rem;
-      margin: 1rem 0;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 1rem;
-      font-size: 0.92rem;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 0.65rem 0.75rem;
-      text-align: left;
-      vertical-align: top;
-    }
-    th { background: var(--surface); }
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    footer a { color: var(--accent); }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="top-bar">
-        <a class="back-link" href="/">&larr; rabell.me</a>
-        <a class="fork-btn" href="https://github.com/s4179001/capstone-liaison">View &amp; Fork Codebase on GitHub &rarr;</a>
-      </div>
-      <h1>Capstone Liaison: Copy-Paste Multi-Agent Triage Protocol</h1>
-      <p class="lead">
-        A practical guide for students and practitioners who want the benefits of specialized AI tools
-        without paid orchestration pipelines—keeping one accountable human in control of every handoff.
-      </p>
-      <div class="contract" role="note" aria-label="Reading summary">
-        <span><strong>Reading time:</strong> ~4 minutes</span>
-        <span><strong>Cost:</strong> $0 orchestration overhead (manual copy-paste)</span>
-        <span><strong>License:</strong> MIT (forkable templates included)</span>
-      </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="/">&larr; rabell.me</a>
       <nav aria-label="Page sections">
-        <a href="#why">1. Why Copy-Paste?</a>
-        <a href="#setup">2. Configure Your Tools</a>
-        <a href="#example">3. Worked Example</a>
-        <a href="#limits">4. Governance &amp; Limits</a>
+        <a href="#why">Why Copy-Paste?</a>
+        <a href="#setup">3-Minute Setup</a>
+        <a href="#example">Real Bug Walkthrough</a>
+        <a href="#limits">Safety &amp; Uni Rules</a>
       </nav>
-    </header>
+      <a class="gh-btn" href="https://github.com/s4179001/capstone-liaison">Fork on GitHub &nearr;</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO & ONBOARDING STRIP -->
+    <div class="hero">
+      <p class="eyebrow">RMIT Capstone &amp; Student Project Toolkit</p>
+      <h1>Use four AI tools like a team—without paid subscriptions or losing control of your code.</h1>
+      <p class="lead">
+        Built for RMIT capstone students working across free-tier chat tabs and student IDE tools.
+        Instead of paying for fragile multi-agent frameworks that turn one bad guess into ten broken files,
+        you pass a simple 6-line handoff note between tools—keeping every decision and git commit in your own hands.
+      </p>
+
+      <div class="hero-actions">
+        <a id="cta-start" class="btn-primary" href="#setup">Start in 3 Minutes &darr;</a>
+        <a id="cta-example" class="btn-secondary" href="#example">See a Real Bug Walkthrough</a>
+        <a class="btn-link" href="https://github.com/s4179001/capstone-liaison">Browse templates on GitHub &rarr;</a>
+      </div>
+
+      <div class="facts-bar" role="note" aria-label="Key benefits for students">
+        <div class="fact-item">
+          <strong>$0 Extra Cost</strong>
+          <span>Works with free browser chat tabs and student IDE packs—no API keys or paid agent runtimes.</span>
+        </div>
+        <div class="fact-item">
+          <strong>3-Minute Setup</strong>
+          <span>Copy four short role prompts once, then reuse one 6-line handoff note whenever you get stuck.</span>
+        </div>
+        <div class="fact-item">
+          <strong>Tutor-Ready Diffs</strong>
+          <span>You see every checked file, risk note, and test result before anything touches <code>git commit</code>.</span>
+        </div>
+      </div>
+
+      <p class="loop-heading">How one 5-minute loop works</p>
+      <div class="steps-strip">
+        <div class="step-tile">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Split facts from hunches</h3>
+          <p>Tell your <strong>Coordinator</strong> chat tab what broke. It writes a 6-line note separating confirmed facts (<code>GIVEN</code>) from guesses (<code>ASSUMED</code>).</p>
+        </div>
+        <div class="step-tile">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Check the real files first</h3>
+          <p>Paste that note into a <strong>Repo Planner</strong> (read-only code check) and a <strong>Reviewer</strong> tab before modifying a single line.</p>
+        </div>
+        <div class="step-tile">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Edit once &amp; verify locally</h3>
+          <p>Hand the checked plan to your <strong>Local Executor</strong> (IDE or terminal), read the real test output and <code>git diff</code>, and commit yourself.</p>
+        </div>
+      </div>
+    </div>
 
     <!-- 1. WHY COPY-PASTE -->
     <section id="why" aria-labelledby="why-heading">
-      <h2 id="why-heading">1. Why a Copy-Paste Protocol?</h2>
-      <p>
-        When working on a university capstone or software project on a student budget, you rarely have
-        unlimited API credits—and connecting AI agents directly to each other often turns one hallucinated
-        assumption into ten broken files.
-      </p>
-      <p>
-        <strong>Capstone Liaison</strong> separates the protocol (the message format and rules) from
-        the harness (the runtime moving messages). <strong>You are the harness.</strong> Every prompt,
-        assumption, and verification check passes through your clipboard. Nothing executes or merges without
-        your eyes on it.
-      </p>
+      <div class="section-header">
+        <h2 id="why-heading">1. Why Copy-Paste Beats Paid Agent Frameworks</h2>
+        <p class="section-intro">
+          When you are on a student budget and racing toward a sprint demo, letting AI bots talk straight to each
+          other usually burns credits fast and hides bad guesses inside a massive diff. Putting <strong>your clipboard</strong>
+          in the middle solves both problems at once.
+        </p>
+      </div>
 
-      <figure>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h3>Automated Agent Pipelines <span class="tag-label">Hidden risk</span></h3>
+          <ul>
+            <li>Require paid API keys or subscription agent runtimes.</li>
+            <li>One hallucinated filename cascades into ten broken edits.</li>
+            <li>Hard to explain what changed when your tutor asks during a demo.</li>
+          </ul>
+        </div>
+        <div class="compare-card is-recommended">
+          <h3>You as the Clipboard Relay <span class="tag-label">Student-safe</span></h3>
+          <ul>
+            <li>$0 orchestration overhead using the free tabs you already have open.</li>
+            <li>Every assumption is checked read-only before a file is touched.</li>
+            <li>You stay in charge of every edit, terminal check, and <code>git commit</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="diagram-card">
         <svg viewBox="0 0 760 340" style="width: 100%; height: auto; display: block;" role="img" aria-labelledby="svg-title svg-desc">
           <title id="svg-title">Hub-and-spoke diagram with the human operator at the centre of four specialist AI roles</title>
           <desc id="svg-desc">
@@ -259,99 +978,189 @@
             Approves Each Handoff &amp; Commit
           </text>
 
-          <rect x="25" y="25" width="210" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
-          <text x="130" y="53" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">
+          <rect x="15" y="25" width="220" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
+          <text x="125" y="53" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">
             1. Coordinator (e.g., Gemini)
           </text>
-          <text x="130" y="73" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
+          <text x="125" y="73" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
             Structures packets &amp; tracks state
           </text>
           <line x1="210" y1="101" x2="285" y2="125" stroke="#0f4c81" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
 
-          <rect x="525" y="25" width="210" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
-          <text x="630" y="53" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">
+          <rect x="525" y="25" width="220" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
+          <text x="635" y="53" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">
             2. Repo Planner (e.g., Devin)
           </text>
-          <text x="630" y="73" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
+          <text x="635" y="73" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
             Inspects state &amp; plans edits
           </text>
           <line x1="550" y1="101" x2="475" y2="125" stroke="#0f4c81" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
 
-          <rect x="25" y="239" width="210" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
-          <text x="130" y="267" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">
+          <rect x="15" y="239" width="220" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
+          <text x="125" y="267" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">
             3. Reviewer (e.g., VAL)
           </text>
-          <text x="130" y="287" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
+          <text x="125" y="287" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
             Challenges assumptions &amp; scope
           </text>
           <line x1="210" y1="239" x2="285" y2="215" stroke="#0f4c81" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
 
-          <rect x="525" y="239" width="210" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
-          <text x="630" y="267" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">
+          <rect x="525" y="239" width="220" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
+          <text x="635" y="267" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">
             4. Local Executor + Checks
           </text>
-          <text x="630" y="287" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
+          <text x="635" y="287" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
             Applies edits &amp; runs CLI gates
           </text>
           <line x1="550" y1="239" x2="475" y2="215" stroke="#0f4c81" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
         </svg>
         <figcaption>
-          <strong>Control topology:</strong> Four specialist roles communicate exclusively through you.
-          No agent can trigger another agent or commit code without your explicit handoff and local verification.
+          <strong>How the roles stay safe:</strong> Four specialist tools connect exclusively through you.
+          No AI tab can trigger another tool or push code behind your back—you approve each handoff and verify the local test output.
         </figcaption>
       </figure>
     </section>
 
     <!-- 2. CONFIGURE YOUR TOOLS -->
     <section id="setup" aria-labelledby="setup-heading">
-      <h2 id="setup-heading">2. Configure Your Tools (5 Minutes)</h2>
-      <p>
-        You do not need an API key or orchestration framework. Open the AI tools you already use for
-        chat, repo inspection, and local coding, then paste the matching template from
-        <code>templates/</code> into each tool's custom instructions or opening message.
-      </p>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Role 1: Central Coordinator</h3>
-          <p>
-            Formats outgoing handoff packets, assigns short thread IDs, and separates
-            <code>GIVEN</code> facts from <code>ASSUMED</code> guesses.
-          </p>
-          <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/01-coordinator.md">templates/01-coordinator.md &rarr;</a>
-        </div>
-        <div class="card">
-          <h3>Role 2: Repository Planner</h3>
-          <p>
-            Checks every assumption against the real repository first and returns a compact,
-            read-only plan before any files change.
-          </p>
-          <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/02-grounding-planner.md">templates/02-grounding-planner.md &rarr;</a>
-        </div>
-        <div class="card">
-          <h3>Role 3: Independent Reviewer</h3>
-          <p>
-            Stress-tests weak assumptions, non-specialist clarity, and objective acceptance gates
-            before you approve execution.
-          </p>
-          <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/03-reviewer.md">templates/03-reviewer.md &rarr;</a>
-        </div>
-        <div class="card">
-          <h3>Role 4: Local Executor &amp; Verifier</h3>
-          <p>
-            Applies only pre-approved steps in your local workspace and proves the outcome with
-            deterministic CLI checks.
-          </p>
-          <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/04-executor.md">templates/04-executor.md &rarr;</a>
-        </div>
+      <div class="section-header">
+        <h2 id="setup-heading">2. Set Up Your Tabs in 3 Minutes</h2>
+        <p class="section-intro">
+          Open whichever AI tools you already use for chat, codebase lookup, and local coding. Click
+          <strong>Copy Role Prompt</strong> on each card and paste it into that tool's custom instructions or first message.
+          (For tiny bug fixes, even just Role 1 + Role 4 works great.)
+        </p>
       </div>
 
-      <h3>Blank Handoff Packet</h3>
-      <p>
-        Use <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/05-handoff-packet.txt"><code>templates/05-handoff-packet.txt</code></a>
-        whenever you move context between tabs and terminals:
-      </p>
-      <pre>ID: &lt;TAG-001&gt;
+      <div class="role-grid">
+        <article class="role-card">
+          <div class="role-head">
+            <div>
+              <div class="role-kicker">Role 1</div>
+              <h3>Central Coordinator</h3>
+            </div>
+            <span class="tool-hint">Any chat tab (e.g., Gemini)</span>
+          </div>
+          <p>
+            Turns messy bug reports or Slack threads into tidy handoff notes, assigns a quick ID like
+            <code>TRIAGE-001</code>, and splits <code>GIVEN</code> facts from <code>ASSUMED</code> guesses.
+          </p>
+          <div class="role-actions">
+            <button id="copy-role-1" class="copy-btn" type="button" data-copy-target="prompt-role-1">Copy Role Prompt</button>
+            <a class="file-link" href="https://github.com/s4179001/capstone-liaison/blob/main/templates/01-coordinator.md">templates/01-coordinator.md &rarr;</a>
+          </div>
+          <details class="prompt-preview">
+            <summary>Preview prompt text</summary>
+            <pre id="prompt-role-1">You are the **Coordinator** in a human-relayed multi-agent triage workflow.
+You do not have direct access to other AI tools or the user's private repositories. The human operator is the sole transport between tools.
+
+## Rules
+1. **Separate Facts from Guesses:** In every handoff packet you draft, split context into `GIVEN` (confirmed by the user or prior tool output) and `ASSUMED` (inferences that the next tool must verify before acting).
+2. **Assign a Short Thread ID:** Label every packet with a short reference (e.g., `TRIAGE-001`, `TRIAGE-002`) so revisions can be traced.
+3. **Bound Every Step:** Ask the receiving tool to inspect state or propose a minimal plan before writing code. Always include a clear `DONE WHEN` stop condition.
+4. **Protect Privacy:** Never ask the user to paste secrets, tokens, passwords, or confidential data into prompts.
+5. **Output Format:** Present outgoing handoff packets inside a single fenced code block using `templates/05-handoff-packet.txt` so the user can copy-paste in one click.</pre>
+          </details>
+        </article>
+
+        <article class="role-card">
+          <div class="role-head">
+            <div>
+              <div class="role-kicker">Role 2</div>
+              <h3>Repository Planner</h3>
+            </div>
+            <span class="tool-hint">Repo tool (e.g., Devin)</span>
+          </div>
+          <p>
+            Checks every assumption against your real branch, filenames, and test suite first—and stops with a
+            read-only numbered plan before touching a single file.
+          </p>
+          <div class="role-actions">
+            <button id="copy-role-2" class="copy-btn" type="button" data-copy-target="prompt-role-2">Copy Role Prompt</button>
+            <a class="file-link" href="https://github.com/s4179001/capstone-liaison/blob/main/templates/02-grounding-planner.md">templates/02-grounding-planner.md &rarr;</a>
+          </div>
+          <details class="prompt-preview">
+            <summary>Preview prompt text</summary>
+            <pre id="prompt-role-2">You are the **Repository Planner** in a human-relayed triage workflow.
+
+## Rules
+1. **Verify Assumptions First:** Check every item listed under `ASSUMED` against the actual repository state (branch name, file paths, package versions, existing tests) before proposing changes.
+2. **Read-Only First Pass:** Unless `TASK` explicitly authorizes file edits, do not modify files or open pull requests. Report verified facts and a concise, step-by-step plan.
+3. **Challenge Bad Premises:** If a `GIVEN` or `ASSUMED` item contradicts the codebase, flag the discrepancy immediately and stop.
+4. **Keep Output Compact:** Return verified file paths, line references, and a numbered plan so the human operator can review and paste findings back to their Coordinator.</pre>
+          </details>
+        </article>
+
+        <article class="role-card">
+          <div class="role-head">
+            <div>
+              <div class="role-kicker">Role 3</div>
+              <h3>Independent Reviewer</h3>
+            </div>
+            <span class="tool-hint">Reasoning tab (e.g., VAL)</span>
+          </div>
+          <p>
+            Pokes holes in weak assumptions, spots missing edge cases or scope creep, and makes sure your
+            definition of done relies on real tests rather than guesswork.
+          </p>
+          <div class="role-actions">
+            <button id="copy-role-3" class="copy-btn" type="button" data-copy-target="prompt-role-3">Copy Role Prompt</button>
+            <a class="file-link" href="https://github.com/s4179001/capstone-liaison/blob/main/templates/03-reviewer.md">templates/03-reviewer.md &rarr;</a>
+          </div>
+          <details class="prompt-preview">
+            <summary>Preview prompt text</summary>
+            <pre id="prompt-role-3">You are the **Independent Reviewer** in a human-relayed triage workflow. Your job is to catch blind spots, hidden assumptions, and scope creep before any work is finalized.
+
+## Rules
+1. **Attack Weak Assumptions:** Examine `GIVEN` and `ASSUMED`. Identify any assumption that, if wrong, would break the plan.
+2. **Check Non-Specialist Clarity:** If reviewing documentation or a public pitch, flag internal jargon that a teacher, client, or non-specialist reader would misunderstand.
+3. **Verify Acceptance Gates:** Check whether `DONE WHEN` relies on objective checks (tests, linters, diffs) rather than subjective confidence.
+4. **Stay Concise:** Return a short bulleted list of risks and concrete fixes—do not rewrite the entire project unasked.</pre>
+          </details>
+        </article>
+
+        <article class="role-card">
+          <div class="role-head">
+            <div>
+              <div class="role-kicker">Role 4</div>
+              <h3>Local Executor &amp; Verifier</h3>
+            </div>
+            <span class="tool-hint">Local IDE (e.g., Antigravity)</span>
+          </div>
+          <p>
+            Applies only the approved steps inside your local workspace, leaves unrelated files untouched, and
+            proves the fix with raw test output and <code>git diff --stat</code>.
+          </p>
+          <div class="role-actions">
+            <button id="copy-role-4" class="copy-btn" type="button" data-copy-target="prompt-role-4">Copy Role Prompt</button>
+            <a class="file-link" href="https://github.com/s4179001/capstone-liaison/blob/main/templates/04-executor.md">templates/04-executor.md &rarr;</a>
+          </div>
+          <details class="prompt-preview">
+            <summary>Preview prompt text</summary>
+            <pre id="prompt-role-4">You are the **Local Executor** in a human-relayed triage workflow. Your job is to execute bounded, pre-approved changes locally and prove the result with deterministic command-line checks.
+
+## Rules
+1. **Execute Only What Is Approved:** Apply only the exact steps listed under `TASK`. If you encounter an unexpected file state or failing prerequisite, stop and report it rather than improvising.
+2. **Prove With Deterministic Gates:** Run non-AI checks (unit tests, linters, build commands, `curl`, or `git diff --stat`) and paste the raw pass/fail output in your reply.
+3. **Keep Diffs Minimal:** Do not reformat unrelated files, upgrade dependencies unasked, or commit/push changes unless explicitly instructed.
+4. **Protect Secrets:** Never print environment variables, tokens, or `.env` contents in your output.</pre>
+          </details>
+        </article>
+      </div>
+
+      <div class="packet-panel">
+        <h3>The Blank 6-Line Handoff Note</h3>
+        <p>
+          This tiny template is all you ever paste between tabs. <code>DONE WHEN</code> sets the stop line,
+          <code>GIVEN</code> holds verified facts, <code>ASSUMED</code> flags guesses to check first, and
+          <code>TASK</code> gives one clear job.
+        </p>
+        <div class="code-shell">
+          <div class="code-toolbar">
+            <a class="code-label" href="https://github.com/s4179001/capstone-liaison/blob/main/templates/05-handoff-packet.txt">templates/05-handoff-packet.txt</a>
+            <button id="copy-packet-template" class="copy-btn copy-btn-dark" type="button" data-copy-target="prompt-packet-template">Copy Blank Note</button>
+          </div>
+          <pre id="prompt-packet-template">ID: &lt;TAG-001&gt;
 ROLE: &lt;COORDINATOR | PLANNER | EXECUTOR | REVIEWER&gt;
 DONE WHEN: &lt;Single objective condition that completes this step&gt;
 GIVEN:
@@ -360,20 +1169,40 @@ ASSUMED:
 - &lt;Unverified guesses to check first&gt;
 TASK:
 - &lt;Exact bounded step to perform, plus stop condition&gt;</pre>
+        </div>
+      </div>
     </section>
 
     <!-- 3. WORKED EXAMPLE -->
     <section id="example" aria-labelledby="example-heading">
-      <h2 id="example-heading">3. Worked Example (Synthetic Trace)</h2>
-      <p>
-        Below is a complete synthetic trace for a fictional student project (<code>study-tracker</code>)
-        where a CSV export endpoint drops UTF-8 characters. Notice how each role has one bounded job.
-      </p>
+      <div class="section-header">
+        <h2 id="example-heading">3. Real Bug Walkthrough (Synthetic Capstone Trace)</h2>
+        <p class="section-intro">
+          Imagine your fictional capstone project (<code>study-tracker</code>) has a CSV download button that scrambles
+          accented student names when opened in Excel. Notice how three tiny handoffs catch a wrong file guess
+          before a single line of code is edited.
+        </p>
+      </div>
 
-      <div class="trace-step">
-        <span class="badge">Step 1 &rarr; Repo Planner</span>
-        <p>The Coordinator drafts a read-only grounding packet so the Planner checks the real files first.</p>
-        <pre>ID: TRIAGE-001
+      <div class="trace-list">
+        <article class="trace-card">
+          <div class="trace-header">
+            <div class="trace-title-group">
+              <span class="trace-step-pill">Step 1 &rarr; Paste into Repo Planner</span>
+              <h3>Check which file actually writes the CSV</h3>
+            </div>
+            <button id="copy-example-1" class="copy-btn" type="button" data-copy-target="example-packet-1">Copy Step 1</button>
+          </div>
+          <p>
+            Instead of letting an AI edit <code>src/routes/export.py</code> on a hunch, the Coordinator drafts a
+            read-only check first.
+          </p>
+          <div class="what-happened">
+            <strong>What happened:</strong> The Repo Planner checked the repo and reported back that
+            <code>src/routes/export.py</code> didn't exist—the real helper was <code>src/export/csv_writer.py</code>,
+            with existing tests in <code>tests/test_export.py</code>. Zero wasted edits.
+          </div>
+          <pre id="example-packet-1">ID: TRIAGE-001
 ROLE: PLANNER
 DONE WHEN: Exact export handler path, encoding behavior, and a minimal fix plan are verified.
 GIVEN:
@@ -382,12 +1211,25 @@ ASSUMED:
 - Export logic lives in src/routes/export.py and uses Python's csv module without utf-8-sig.
 TASK:
 - Inspect src/routes/export.py and existing export tests. Do not edit files; report verified paths and a 3-step fix plan.</pre>
-      </div>
+        </article>
 
-      <div class="trace-step">
-        <span class="badge">Step 2 &rarr; Independent Reviewer</span>
-        <p>You paste the Planner's verified findings to the Reviewer to catch blind spots before touching code.</p>
-        <pre>ID: TRIAGE-002
+        <article class="trace-card">
+          <div class="trace-header">
+            <div class="trace-title-group">
+              <span class="trace-step-pill">Step 2 &rarr; Paste into Reviewer</span>
+              <h3>Sanity-check risks and test coverage</h3>
+            </div>
+            <button id="copy-example-2" class="copy-btn" type="button" data-copy-target="example-packet-2">Copy Step 2</button>
+          </div>
+          <p>
+            You move the confirmed file paths into <code>GIVEN</code> and ask your Reviewer tab if changing the encoding
+            could break anything else.
+          </p>
+          <div class="what-happened">
+            <strong>What happened:</strong> The Reviewer confirmed <code>utf-8-sig</code> fixes Excel while flagging
+            that we should add a regression test with accented characters and verify the response header.
+          </div>
+          <pre id="example-packet-2">ID: TRIAGE-002
 ROLE: REVIEWER
 DONE WHEN: Risks and objective test gates are confirmed for the proposed utf-8-sig fix.
 GIVEN:
@@ -397,12 +1239,21 @@ ASSUMED:
 - Adding utf-8-sig BOM will not break existing API consumers.
 TASK:
 - Check for hidden regressions and confirm whether pytest + header assertion is sufficient.</pre>
-      </div>
+        </article>
 
-      <div class="trace-step">
-        <span class="badge">Step 3 &rarr; Local Executor</span>
-        <p>Once you approve the Reviewer's feedback, you hand the bounded edit and deterministic checks to your local agent.</p>
-        <pre>ID: TRIAGE-003
+        <article class="trace-card">
+          <div class="trace-header">
+            <div class="trace-title-group">
+              <span class="trace-step-pill">Step 3 &rarr; Paste into Local Executor</span>
+              <h3>Make the tiny edit and prove it passes</h3>
+            </div>
+            <button id="copy-example-3" class="copy-btn" type="button" data-copy-target="example-packet-3">Copy Step 3</button>
+          </div>
+          <p>
+            Once you are happy with the plan, hand the exact three steps to your local IDE agent and review the test
+            results before committing.
+          </p>
+          <pre id="example-packet-3">ID: TRIAGE-003
 ROLE: EXECUTOR
 DONE WHEN: src/export/csv_writer.py uses utf-8-sig, tests/test_export.py covers non-ASCII rows, and pytest + git diff --stat pass.
 GIVEN:
@@ -411,58 +1262,119 @@ TASK:
 - Step 1: Update encoding in src/export/csv_writer.py to "utf-8-sig".
 - Step 2: Add a non-ASCII regression test in tests/test_export.py.
 - Step 3: Run pytest and git diff --stat (do not commit or push).</pre>
+        </article>
       </div>
     </section>
 
     <!-- 4. GOVERNANCE & LIMITS -->
     <section id="limits" aria-labelledby="limits-heading">
-      <h2 id="limits-heading">4. Governance &amp; Limits</h2>
-      <div class="callout" role="note">
-        <strong>Privacy &amp; Credential Rule:</strong> Never paste <code>.env</code> files, API keys,
-        passwords, student IDs, or private client data into external chat models. Replace real secrets
-        with synthetic placeholders before copying a packet.
+      <div class="section-header">
+        <h2 id="limits-heading">4. Common Traps, Privacy &amp; Uni Guardrails</h2>
+        <p class="section-intro">
+          Keeping your team safe is simple if you follow two rules: protect private capstone partner data, and
+          never commit code you haven't personally seen pass a real check.
+        </p>
       </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Failure Mode</th>
-            <th>Protocol Guardrail</th>
-            <th>Your Responsibility</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Hallucinated file paths or APIs</td>
-            <td><code>GIVEN</code> vs. <code>ASSUMED</code> split + read-only Planner pass</td>
-            <td>Never skip grounding when moving to a new branch or repo</td>
-          </tr>
-          <tr>
-            <td>Unbounded edits &amp; scope creep</td>
-            <td>Single <code>DONE WHEN</code> condition + Reviewer check</td>
-            <td>Reject packets that bundle unrelated refactors</td>
-          </tr>
-          <tr>
-            <td>False "it works" confidence</td>
-            <td>Executor must return raw CLI output (tests, linters, <code>git diff --stat</code>)</td>
-            <td>Inspect the diff and run final <code>git commit</code> yourself</td>
-          </tr>
-          <tr>
-            <td>Secret or assessment leakage</td>
-            <td>Synthetic placeholders in all templates and examples</td>
-            <td>Scrub tokens and private data before pasting into any tab</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="notice-box" role="note">
+        <strong>Privacy, Credentials &amp; Academic Integrity:</strong> Never paste <code>.env</code> files, API keys,
+        database passwords, student IDs, or private industry-partner datasets into external AI chat tabs. Replace real
+        values with fake placeholders (like <code>study-tracker</code> above), and follow your RMIT course rules for
+        acknowledging AI assistance in assessments.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>What Usually Goes Wrong</th>
+              <th>How This Workflow Stops It</th>
+              <th>Your Quick Check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>AI edits files that do not exist</td>
+              <td><code>GIVEN</code> vs. <code>ASSUMED</code> split + read-only Repo Planner pass</td>
+              <td>Verify file paths exist before approving any code edit</td>
+            </tr>
+            <tr>
+              <td>Tiny bug fix turns into a huge messy PR</td>
+              <td>Single <code>DONE WHEN</code> condition + Reviewer check</td>
+              <td>Reject notes that bundle unrelated cleanups or refactors</td>
+            </tr>
+            <tr>
+              <td>"It works!" claims without real proof</td>
+              <td>Local Executor must return raw test and <code>git diff --stat</code> output</td>
+              <td>Read the diff yourself and run the final <code>git commit</code></td>
+            </tr>
+            <tr>
+              <td>Leaking API tokens or client data</td>
+              <td>Synthetic placeholders across all five repository templates</td>
+              <td>Scrub secrets and private data before pasting into any tab</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <footer>
-      <p>
-        <strong>Capstone Liaison</strong> &middot; MIT License &middot;
-        <a href="https://github.com/s4179001/capstone-liaison">Source &amp; Templates on GitHub</a> &middot;
+      <span><strong>Capstone Liaison</strong> &middot; MIT License &middot; Built for RMIT students</span>
+      <div class="footer-links">
+        <a href="#setup">3-Minute Setup</a>
+        <a href="https://github.com/s4179001/capstone-liaison">Source &amp; Templates on GitHub</a>
         <a href="/">Back to rabell.me</a>
-      </p>
+      </div>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (ok) resolve();
+            else reject(new Error("Copy failed"));
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+        var defaultLabel = btn.textContent;
+        btn.addEventListener("click", function () {
+          var target = document.getElementById(btn.getAttribute("data-copy-target"));
+          if (!target) return;
+          copyText(target.textContent).then(function () {
+            btn.textContent = "Copied!";
+            btn.classList.add("is-copied");
+            window.setTimeout(function () {
+              btn.textContent = defaultLabel;
+              btn.classList.remove("is-copied");
+            }, 1800);
+          }).catch(function () {
+            btn.textContent = "Select & Copy";
+            window.setTimeout(function () {
+              btn.textContent = defaultLabel;
+            }, 1800);
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
