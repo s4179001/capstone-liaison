@@ -1,5 +1,5 @@
 ID: <TAG-001>
-ROLE: <COORDINATOR | PLANNER | REVIEWER>
+ROLE: <COORDINATOR | PLANNER | EXECUTOR | REVIEWER>
 DONE WHEN: <Single objective condition that completes this step>
 GIVEN:
 - <Confirmed facts only>
