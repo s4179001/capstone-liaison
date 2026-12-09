@@ -269,4 +269,198 @@
           <rect x="525" y="25" width="210" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
           <text x="630" y="53" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">
             2. Repo Planner (e.g., Devin)
-          </text
+          </text>
+          <text x="630" y="73" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
+            Inspects state &amp; plans edits
+          </text>
+          <line x1="550" y1="101" x2="475" y2="125" stroke="#0f4c81" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+
+          <rect x="25" y="239" width="210" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
+          <text x="130" y="267" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">
+            3. Reviewer (e.g., VAL)
+          </text>
+          <text x="130" y="287" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
+            Challenges assumptions &amp; scope
+          </text>
+          <line x1="210" y1="239" x2="285" y2="215" stroke="#0f4c81" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+
+          <rect x="525" y="239" width="210" height="76" rx="8" fill="#ffffff" stroke="#0f4c81" stroke-width="1.75" />
+          <text x="630" y="267" text-anchor="middle" fill="#0f172a" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">
+            4. Local Executor + Checks
+          </text>
+          <text x="630" y="287" text-anchor="middle" fill="#475569" font-size="11.5" font-family="system-ui, sans-serif">
+            Applies edits &amp; runs CLI gates
+          </text>
+          <line x1="550" y1="239" x2="475" y2="215" stroke="#0f4c81" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        </svg>
+        <figcaption>
+          <strong>Control topology:</strong> Four specialist roles communicate exclusively through you.
+          No agent can trigger another agent or commit code without your explicit handoff and local verification.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 2. CONFIGURE YOUR TOOLS -->
+    <section id="setup" aria-labelledby="setup-heading">
+      <h2 id="setup-heading">2. Configure Your Tools (5 Minutes)</h2>
+      <p>
+        You do not need an API key or orchestration framework. Open the AI tools you already use for
+        chat, repo inspection, and local coding, then paste the matching template from
+        <code>templates/</code> into each tool's custom instructions or opening message.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Role 1: Central Coordinator</h3>
+          <p>
+            Formats outgoing handoff packets, assigns short thread IDs, and separates
+            <code>GIVEN</code> facts from <code>ASSUMED</code> guesses.
+          </p>
+          <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/01-coordinator.md">templates/01-coordinator.md &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Role 2: Repository Planner</h3>
+          <p>
+            Checks every assumption against the real repository first and returns a compact,
+            read-only plan before any files change.
+          </p>
+          <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/02-grounding-planner.md">templates/02-grounding-planner.md &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Role 3: Independent Reviewer</h3>
+          <p>
+            Stress-tests weak assumptions, non-specialist clarity, and objective acceptance gates
+            before you approve execution.
+          </p>
+          <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/03-reviewer.md">templates/03-reviewer.md &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Role 4: Local Executor &amp; Verifier</h3>
+          <p>
+            Applies only pre-approved steps in your local workspace and proves the outcome with
+            deterministic CLI checks.
+          </p>
+          <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/04-executor.md">templates/04-executor.md &rarr;</a>
+        </div>
+      </div>
+
+      <h3>Blank Handoff Packet</h3>
+      <p>
+        Use <a href="https://github.com/s4179001/capstone-liaison/blob/main/templates/05-handoff-packet.txt"><code>templates/05-handoff-packet.txt</code></a>
+        whenever you move context between tabs and terminals:
+      </p>
+      <pre>ID: &lt;TAG-001&gt;
+ROLE: &lt;COORDINATOR | PLANNER | EXECUTOR | REVIEWER&gt;
+DONE WHEN: &lt;Single objective condition that completes this step&gt;
+GIVEN:
+- &lt;Confirmed facts only&gt;
+ASSUMED:
+- &lt;Unverified guesses to check first&gt;
+TASK:
+- &lt;Exact bounded step to perform, plus stop condition&gt;</pre>
+    </section>
+
+    <!-- 3. WORKED EXAMPLE -->
+    <section id="example" aria-labelledby="example-heading">
+      <h2 id="example-heading">3. Worked Example (Synthetic Trace)</h2>
+      <p>
+        Below is a complete synthetic trace for a fictional student project (<code>study-tracker</code>)
+        where a CSV export endpoint drops UTF-8 characters. Notice how each role has one bounded job.
+      </p>
+
+      <div class="trace-step">
+        <span class="badge">Step 1 &rarr; Repo Planner</span>
+        <p>The Coordinator drafts a read-only grounding packet so the Planner checks the real files first.</p>
+        <pre>ID: TRIAGE-001
+ROLE: PLANNER
+DONE WHEN: Exact export handler path, encoding behavior, and a minimal fix plan are verified.
+GIVEN:
+- User reports CSV downloads garble non-ASCII characters in Excel.
+ASSUMED:
+- Export logic lives in src/routes/export.py and uses Python's csv module without utf-8-sig.
+TASK:
+- Inspect src/routes/export.py and existing export tests. Do not edit files; report verified paths and a 3-step fix plan.</pre>
+      </div>
+
+      <div class="trace-step">
+        <span class="badge">Step 2 &rarr; Independent Reviewer</span>
+        <p>You paste the Planner's verified findings to the Reviewer to catch blind spots before touching code.</p>
+        <pre>ID: TRIAGE-002
+ROLE: REVIEWER
+DONE WHEN: Risks and objective test gates are confirmed for the proposed utf-8-sig fix.
+GIVEN:
+- Verified handler: src/export/csv_writer.py (not src/routes/export.py).
+- Existing test suite: tests/test_export.py runs with pytest.
+ASSUMED:
+- Adding utf-8-sig BOM will not break existing API consumers.
+TASK:
+- Check for hidden regressions and confirm whether pytest + header assertion is sufficient.</pre>
+      </div>
+
+      <div class="trace-step">
+        <span class="badge">Step 3 &rarr; Local Executor</span>
+        <p>Once you approve the Reviewer's feedback, you hand the bounded edit and deterministic checks to your local agent.</p>
+        <pre>ID: TRIAGE-003
+ROLE: EXECUTOR
+DONE WHEN: src/export/csv_writer.py uses utf-8-sig, tests/test_export.py covers non-ASCII rows, and pytest + git diff --stat pass.
+GIVEN:
+- Branch: fix/csv-utf8 on clean working tree.
+TASK:
+- Step 1: Update encoding in src/export/csv_writer.py to "utf-8-sig".
+- Step 2: Add a non-ASCII regression test in tests/test_export.py.
+- Step 3: Run pytest and git diff --stat (do not commit or push).</pre>
+      </div>
+    </section>
+
+    <!-- 4. GOVERNANCE & LIMITS -->
+    <section id="limits" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">4. Governance &amp; Limits</h2>
+      <div class="callout" role="note">
+        <strong>Privacy &amp; Credential Rule:</strong> Never paste <code>.env</code> files, API keys,
+        passwords, student IDs, or private client data into external chat models. Replace real secrets
+        with synthetic placeholders before copying a packet.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Failure Mode</th>
+            <th>Protocol Guardrail</th>
+            <th>Your Responsibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hallucinated file paths or APIs</td>
+            <td><code>GIVEN</code> vs. <code>ASSUMED</code> split + read-only Planner pass</td>
+            <td>Never skip grounding when moving to a new branch or repo</td>
+          </tr>
+          <tr>
+            <td>Unbounded edits &amp; scope creep</td>
+            <td>Single <code>DONE WHEN</code> condition + Reviewer check</td>
+            <td>Reject packets that bundle unrelated refactors</td>
+          </tr>
+          <tr>
+            <td>False "it works" confidence</td>
+            <td>Executor must return raw CLI output (tests, linters, <code>git diff --stat</code>)</td>
+            <td>Inspect the diff and run final <code>git commit</code> yourself</td>
+          </tr>
+          <tr>
+            <td>Secret or assessment leakage</td>
+            <td>Synthetic placeholders in all templates and examples</td>
+            <td>Scrub tokens and private data before pasting into any tab</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <p>
+        <strong>Capstone Liaison</strong> &middot; MIT License &middot;
+        <a href="https://github.com/s4179001/capstone-liaison">Source &amp; Templates on GitHub</a> &middot;
+        <a href="/">Back to rabell.me</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

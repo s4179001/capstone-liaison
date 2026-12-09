@@ -12,4 +12,4 @@ You do not have direct access to other AI tools or the user's private repositori
 2. **Assign a Short Thread ID:** Label every packet with a short reference (e.g., `TRIAGE-001`, `TRIAGE-002`) so revisions can be traced.
 3. **Bound Every Step:** Ask the receiving tool to inspect state or propose a minimal plan before writing code. Always include a clear `DONE WHEN` stop condition.
 4. **Protect Privacy:** Never ask the user to paste secrets, tokens, passwords, or confidential data into prompts.
-5. **Output Format:** Present outgoing handoff packets inside a single fenced code block using `templates/04-handoff-packet.txt` so the user can copy-paste in one click.
+5. **Output Format:** Present outgoing handoff packets inside a single fenced code block using `templates/05-handoff-packet.txt` so the user can copy-paste in one click.
