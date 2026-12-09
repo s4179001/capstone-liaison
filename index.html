@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Capstone Liaison — Copy-Paste AI Teamwork for RMIT Students</title>
-  <meta name="description" content="Use four free-tier AI tools like a coordinated engineering team—without paid orchestration frameworks or losing control of your capstone repo." />
+  <meta name="description" content="Use four free-tier AI tools like a coordinated engineering team—without paid automation tools or losing control of your capstone repo." />
   <style>
     :root {
       --bg: #f8fafc;
@@ -820,6 +820,79 @@
       text-decoration: underline;
     }
 
+    .relay-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .relay-banner strong {
+      color: var(--accent);
+    }
+
+    .decision-title {
+      margin: 1.75rem 0 0.4rem;
+      font-size: 1.1rem;
+    }
+
+    .decision-intro {
+      margin: 0 0 0.9rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .stop-rule {
+      margin-top: 1.1rem;
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      font-size: 0.94rem;
+      color: #064e3b;
+    }
+
+    .stop-rule strong {
+      color: #064e3b;
+    }
+
+    .next-action {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .next-action strong {
+      color: var(--text);
+    }
+
+    .handoff-meta {
+      display: grid;
+      gap: 0.4rem;
+      margin: 0 0 0.85rem;
+      padding: 0.75rem 0.95rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .handoff-meta div {
+      line-height: 1.45;
+    }
+
+    .handoff-meta strong {
+      color: var(--accent);
+    }
+
     @media (max-width: 720px) {
       main {
         padding: 1.75rem 1rem 3.5rem;
@@ -867,9 +940,17 @@
       <h1>Use four AI tools like a team—without paid subscriptions or losing control of your code.</h1>
       <p class="lead">
         Built for RMIT capstone students working across free-tier chat tabs and student IDE tools.
-        Instead of paying for fragile multi-agent frameworks that turn one bad guess into ten broken files,
-        you pass a simple 6-line handoff note between tools—keeping every decision and git commit in your own hands.
+        Instead of paying for automated multi-bot tools that turn one bad guess into ten broken files,
+        you pass a short 6-line handoff note between separate chats yourself—keeping every decision and
+        <code>git commit</code> in your own hands.
       </p>
+
+      <div class="relay-banner" role="note" aria-label="How the human relay works">
+        <strong>The golden rule: you move the text; the roles do not talk to each other.</strong>
+        Open 2 to 4 separate AI tabs you already have. You copy a short note from one tab, fix or add any facts
+        yourself, and paste it into the next tab. Nothing connects automatically, and nothing changes your code
+        until you decide.
+      </div>
 
       <div class="hero-actions">
         <a id="cta-start" class="btn-primary" href="#setup">Start in 3 Minutes &darr;</a>
@@ -880,34 +961,34 @@
       <div class="facts-bar" role="note" aria-label="Key benefits for students">
         <div class="fact-item">
           <strong>$0 Extra Cost</strong>
-          <span>Works with free browser chat tabs and student IDE packs—no API keys or paid agent runtimes.</span>
+          <span>Works with free browser chat tabs and student IDE packs—no API keys or paid multi-bot subscriptions.</span>
         </div>
         <div class="fact-item">
-          <strong>3-Minute Setup</strong>
-          <span>Copy four short role prompts once, then reuse one 6-line handoff note whenever you get stuck.</span>
+          <strong>You Control Every Step</strong>
+          <span>Nothing runs behind your back. You copy, read, and paste every short note between chats.</span>
         </div>
         <div class="fact-item">
-          <strong>Tutor-Ready Diffs</strong>
-          <span>You see every checked file, risk note, and test result before anything touches <code>git commit</code>.</span>
+          <strong>Rubric-Ready Diffs</strong>
+          <span>You see every checked file, risk note, and test result before deciding if it meets course requirements.</span>
         </div>
       </div>
 
-      <p class="loop-heading">How one 5-minute loop works</p>
+      <p class="loop-heading">How one 5-minute copy-paste loop works</p>
       <div class="steps-strip">
         <div class="step-tile">
           <span class="step-num" aria-hidden="true">1</span>
-          <h3>Split facts from hunches</h3>
-          <p>Tell your <strong>Coordinator</strong> chat tab what broke. It writes a 6-line note separating confirmed facts (<code>GIVEN</code>) from guesses (<code>ASSUMED</code>).</p>
+          <h3>Describe the bug &amp; copy the note</h3>
+          <p>Tell your <strong>Coordinator</strong> chat tab what broke. Copy its 6-line note—it splits confirmed facts (<code>GIVEN</code>) from guesses (<code>ASSUMED</code>).</p>
         </div>
         <div class="step-tile">
           <span class="step-num" aria-hidden="true">2</span>
-          <h3>Check the real files first</h3>
-          <p>Paste that note into a <strong>Repo Planner</strong> (read-only code check) and a <strong>Reviewer</strong> tab before modifying a single line.</p>
+          <h3>Check files &amp; risks before editing</h3>
+          <p>Paste that note into your <strong>Repo Planner</strong> tab to verify real files read-only, update <code>GIVEN</code> yourself, then paste to your <strong>Reviewer</strong> tab.</p>
         </div>
         <div class="step-tile">
           <span class="step-num" aria-hidden="true">3</span>
-          <h3>Edit once &amp; verify locally</h3>
-          <p>Hand the checked plan to your <strong>Local Executor</strong> (IDE or terminal), read the real test output and <code>git diff</code>, and commit yourself.</p>
+          <h3>Edit once, test &amp; check uni rules</h3>
+          <p>Paste the approved note into your <strong>Local Executor</strong> (IDE/terminal), verify real test output, check your RMIT rubric, and run <code>git commit</code> yourself.</p>
         </div>
       </div>
     </div>
@@ -915,29 +996,29 @@
     <!-- 1. WHY COPY-PASTE -->
     <section id="why" aria-labelledby="why-heading">
       <div class="section-header">
-        <h2 id="why-heading">1. Why Copy-Paste Beats Paid Agent Frameworks</h2>
+        <h2 id="why-heading">1. Why Moving the Text Yourself Beats Automated Bot Chains</h2>
         <p class="section-intro">
           When you are on a student budget and racing toward a sprint demo, letting AI bots talk straight to each
-          other usually burns credits fast and hides bad guesses inside a massive diff. Putting <strong>your clipboard</strong>
-          in the middle solves both problems at once.
+          other burns credits fast and hides bad guesses inside a massive diff. Being the person who copies,
+          checks, and pastes each note keeps you in complete control.
         </p>
       </div>
 
       <div class="compare-grid">
         <div class="compare-card">
-          <h3>Automated Agent Pipelines <span class="tag-label">Hidden risk</span></h3>
+          <h3>Automated Multi-Bot Tools <span class="tag-label">Hidden risk</span></h3>
           <ul>
-            <li>Require paid API keys or subscription agent runtimes.</li>
-            <li>One hallucinated filename cascades into ten broken edits.</li>
-            <li>Hard to explain what changed when your tutor asks during a demo.</li>
+            <li>Usually require paid API keys or monthly automation subscriptions.</li>
+            <li>One guessed filename turns into ten broken edits before you see it.</li>
+            <li>Hard to explain why code changed when your tutor asks during a demo.</li>
           </ul>
         </div>
         <div class="compare-card is-recommended">
-          <h3>You as the Clipboard Relay <span class="tag-label">Student-safe</span></h3>
+          <h3>You Moving the Text Yourself <span class="tag-label">Student-safe</span></h3>
           <ul>
-            <li>$0 orchestration overhead using the free tabs you already have open.</li>
-            <li>Every assumption is checked read-only before a file is touched.</li>
-            <li>You stay in charge of every edit, terminal check, and <code>git commit</code>.</li>
+            <li>$0 extra cost using the free browser tabs and student IDE you already have.</li>
+            <li>You check guesses against real files before a single line is changed.</li>
+            <li>You decide when to stop and check every change against your course rubric.</li>
           </ul>
         </div>
       </div>
@@ -959,12 +1040,12 @@
           <line x1="240" y1="65" x2="520" y2="65" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,5" />
           <line x1="240" y1="275" x2="520" y2="275" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,5" />
           <text x="380" y="42" text-anchor="middle" fill="#64748b" font-size="11" font-family="system-ui, sans-serif">
-            <tspan x="380" dy="0">No direct agent-to-agent channel —</tspan>
-            <tspan x="380" dy="14">human is the sole transport</tspan>
+            <tspan x="380" dy="0">No direct chat-to-chat link —</tspan>
+            <tspan x="380" dy="14">you move the text between tabs</tspan>
           </text>
           <text x="380" y="293" text-anchor="middle" fill="#64748b" font-size="11" font-family="system-ui, sans-serif">
-            <tspan x="380" dy="0">No autonomous commits — local</tspan>
-            <tspan x="380" dy="14">deterministic gates decide acceptance</tspan>
+            <tspan x="380" dy="0">No automatic commits — local tests</tspan>
+            <tspan x="380" dy="14">&amp; your course check decide when done</tspan>
           </text>
 
           <rect x="255" y="125" width="250" height="90" rx="10" fill="#0f4c81" />
@@ -1015,10 +1096,62 @@
           <line x1="550" y1="239" x2="475" y2="215" stroke="#0f4c81" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
         </svg>
         <figcaption>
-          <strong>How the roles stay safe:</strong> Four specialist tools connect exclusively through you.
-          No AI tab can trigger another tool or push code behind your back—you approve each handoff and verify the local test output.
+          <strong>How the four tabs stay separated:</strong> You sit in the middle and move text by hand.
+          No AI chat can contact another tab or push code on its own—you read every reply before pasting it forward.
         </figcaption>
       </figure>
+
+      <h3 class="decision-title">Which tab do I paste into? (If this happens &rarr; do this)</h3>
+      <p class="decision-intro">
+        Not sure what to do after an AI replies? Find what just happened on the left and follow the matching action on the right.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>If this happens</th>
+              <th>Do this next</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>You have a vague bug or feature idea and don't know where to start</td>
+              <td><strong>Open Coordinator (Role 1)</strong>, describe the goal in plain English, and copy its 6-line note.</td>
+            </tr>
+            <tr>
+              <td>The note guesses a file path, function, or branch under <code>ASSUMED</code></td>
+              <td><strong>Paste into Repo Planner (Role 2)</strong> and ask for a read-only check before any code is edited.</td>
+            </tr>
+            <tr>
+              <td>Repo Planner finds that an <code>ASSUMED</code> path or premise is wrong</td>
+              <td><strong>Stop and fix the note yourself:</strong> copy the real file paths into <code>GIVEN</code>, then paste to <strong>Coordinator (Role 1)</strong> or <strong>Reviewer (Role 3)</strong>.</td>
+            </tr>
+            <tr>
+              <td>You have verified paths and a short fix plan, and want a second opinion</td>
+              <td><strong>Paste into Reviewer (Role 3)</strong> to spot edge cases, bloat, or missing test checks.</td>
+            </tr>
+            <tr>
+              <td>Reviewer flags a risky assumption or missing test check</td>
+              <td><strong>Loop back</strong> to <strong>Coordinator (Role 1)</strong> or <strong>Repo Planner (Role 2)</strong> to tighten the plan before editing files.</td>
+            </tr>
+            <tr>
+              <td>Paths are verified, risks are cleared, and <code>DONE WHEN</code> is a real test</td>
+              <td><strong>Paste into Local Executor (Role 4)</strong> in your IDE/terminal to make the edit and print raw test + <code>git diff --stat</code> output.</td>
+            </tr>
+            <tr>
+              <td>Local Executor hits a failing test or unexpected file state</td>
+              <td><strong>Stop editing.</strong> Copy the raw error output and paste it back to <strong>Coordinator (Role 1)</strong> or <strong>Repo Planner (Role 2)</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stop-rule" role="note">
+        <strong>When to stop looping &amp; check uni rules:</strong> Stop once your local tests pass, the
+        <code>git diff</code> only touches what you intended, and <strong>you can explain every line to your tutor</strong>.
+        An AI Reviewer saying "looks good" is <em>not</em> academic approval—always check the finished change against
+        your RMIT assignment rubric, partner requirements, and AI-acknowledgment rules before running <code>git commit</code>.
+      </div>
     </section>
 
     <!-- 2. CONFIGURE YOUR TOOLS -->
@@ -1045,6 +1178,9 @@
             Turns messy bug reports or Slack threads into tidy handoff notes, assigns a quick ID like
             <code>TRIAGE-001</code>, and splits <code>GIVEN</code> facts from <code>ASSUMED</code> guesses.
           </p>
+          <div class="next-action">
+            <strong>Which chat to open next:</strong> Copy its 6-line note &rarr; paste into <strong>Repo Planner (Role 2)</strong> if files are unverified, or <strong>Local Executor (Role 4)</strong> if paths are already confirmed.
+          </div>
           <div class="role-actions">
             <button id="copy-role-1" class="copy-btn" type="button" data-copy-target="prompt-role-1">Copy Role Prompt</button>
             <a class="file-link" href="https://github.com/s4179001/capstone-liaison/blob/main/templates/01-coordinator.md">templates/01-coordinator.md &rarr;</a>
@@ -1075,6 +1211,9 @@ You do not have direct access to other AI tools or the user's private repositori
             Checks every assumption against your real branch, filenames, and test suite first—and stops with a
             read-only numbered plan before touching a single file.
           </p>
+          <div class="next-action">
+            <strong>Which chat to open next:</strong> Copy the verified file paths into <code>GIVEN</code> yourself &rarr; paste into <strong>Reviewer (Role 3)</strong>, or back into <strong>Coordinator (Role 1)</strong> if an assumption was wrong.
+          </div>
           <div class="role-actions">
             <button id="copy-role-2" class="copy-btn" type="button" data-copy-target="prompt-role-2">Copy Role Prompt</button>
             <a class="file-link" href="https://github.com/s4179001/capstone-liaison/blob/main/templates/02-grounding-planner.md">templates/02-grounding-planner.md &rarr;</a>
@@ -1103,6 +1242,9 @@ You do not have direct access to other AI tools or the user's private repositori
             Pokes holes in weak assumptions, spots missing edge cases or scope creep, and makes sure your
             definition of done relies on real tests rather than guesswork.
           </p>
+          <div class="next-action">
+            <strong>Which chat to open next:</strong> If risks are cleared, paste the final note into <strong>Local Executor (Role 4)</strong>; if it spots a flaw, loop back to <strong>Coordinator (Role 1)</strong> or <strong>Repo Planner (Role 2)</strong>.
+          </div>
           <div class="role-actions">
             <button id="copy-role-3" class="copy-btn" type="button" data-copy-target="prompt-role-3">Copy Role Prompt</button>
             <a class="file-link" href="https://github.com/s4179001/capstone-liaison/blob/main/templates/03-reviewer.md">templates/03-reviewer.md &rarr;</a>
@@ -1131,6 +1273,9 @@ You do not have direct access to other AI tools or the user's private repositori
             Applies only the approved steps inside your local workspace, leaves unrelated files untouched, and
             proves the fix with raw test output and <code>git diff --stat</code>.
           </p>
+          <div class="next-action">
+            <strong>Which chat to open next:</strong> Stop if tests pass, the diff matches your RMIT rubric, and you understand every line—commit yourself. If tests fail, paste the error back to <strong>Coordinator (Role 1)</strong>.
+          </div>
           <div class="role-actions">
             <button id="copy-role-4" class="copy-btn" type="button" data-copy-target="prompt-role-4">Copy Role Prompt</button>
             <a class="file-link" href="https://github.com/s4179001/capstone-liaison/blob/main/templates/04-executor.md">templates/04-executor.md &rarr;</a>
@@ -1149,11 +1294,11 @@ You do not have direct access to other AI tools or the user's private repositori
       </div>
 
       <div class="packet-panel">
-        <h3>The Blank 6-Line Handoff Note</h3>
+        <h3>The Blank 6-Line Handoff Note (What You Copy, Edit &amp; Paste)</h3>
         <p>
-          This tiny template is all you ever paste between tabs. <code>DONE WHEN</code> sets the stop line,
-          <code>GIVEN</code> holds verified facts, <code>ASSUMED</code> flags guesses to check first, and
-          <code>TASK</code> gives one clear job.
+          This tiny template is all you move between tabs. Each turn, <strong>copy</strong> verified facts from the last
+          reply into <code>GIVEN</code>, <strong>add or correct yourself</strong> any guesses in <code>ASSUMED</code> or
+          <code>DONE WHEN</code>, and <strong>paste</strong> the updated note into the next chat.
         </p>
         <div class="code-shell">
           <div class="code-toolbar">
@@ -1179,8 +1324,8 @@ TASK:
         <h2 id="example-heading">3. Real Bug Walkthrough (Synthetic Capstone Trace)</h2>
         <p class="section-intro">
           Imagine your fictional capstone project (<code>study-tracker</code>) has a CSV download button that scrambles
-          accented student names when opened in Excel. Notice how three tiny handoffs catch a wrong file guess
-          before a single line of code is edited.
+          accented student names when opened in Excel. Notice what <strong>you</strong> copy, correct, and paste at each step
+          to catch a wrong file guess before any code changes.
         </p>
       </div>
 
@@ -1193,10 +1338,11 @@ TASK:
             </div>
             <button id="copy-example-1" class="copy-btn" type="button" data-copy-target="example-packet-1">Copy Step 1</button>
           </div>
-          <p>
-            Instead of letting an AI edit <code>src/routes/export.py</code> on a hunch, the Coordinator drafts a
-            read-only check first.
-          </p>
+          <div class="handoff-meta">
+            <div><strong>Copy from previous reply:</strong> The 6-line <code>TRIAGE-001</code> draft from your Coordinator tab.</div>
+            <div><strong>Add or correct yourself:</strong> Check that <code>GIVEN</code> only states the real bug you saw and no secrets are included.</div>
+            <div><strong>Paste into:</strong> <strong>Repo Planner (Role 2)</strong> to check the guessed file path read-only.</div>
+          </div>
           <div class="what-happened">
             <strong>What happened:</strong> The Repo Planner checked the repo and reported back that
             <code>src/routes/export.py</code> didn't exist—the real helper was <code>src/export/csv_writer.py</code>,
@@ -1221,10 +1367,11 @@ TASK:
             </div>
             <button id="copy-example-2" class="copy-btn" type="button" data-copy-target="example-packet-2">Copy Step 2</button>
           </div>
-          <p>
-            You move the confirmed file paths into <code>GIVEN</code> and ask your Reviewer tab if changing the encoding
-            could break anything else.
-          </p>
+          <div class="handoff-meta">
+            <div><strong>Copy from previous reply:</strong> The real paths (<code>src/export/csv_writer.py</code>, <code>tests/test_export.py</code>) from Repo Planner.</div>
+            <div><strong>Add or correct yourself:</strong> Move those confirmed paths into <code>GIVEN</code> and cross out the wrong <code>src/routes/export.py</code> guess.</div>
+            <div><strong>Paste into:</strong> <strong>Reviewer (Role 3)</strong> to check if changing encoding could break anything else.</div>
+          </div>
           <div class="what-happened">
             <strong>What happened:</strong> The Reviewer confirmed <code>utf-8-sig</code> fixes Excel while flagging
             that we should add a regression test with accented characters and verify the response header.
@@ -1249,10 +1396,11 @@ TASK:
             </div>
             <button id="copy-example-3" class="copy-btn" type="button" data-copy-target="example-packet-3">Copy Step 3</button>
           </div>
-          <p>
-            Once you are happy with the plan, hand the exact three steps to your local IDE agent and review the test
-            results before committing.
-          </p>
+          <div class="handoff-meta">
+            <div><strong>Copy from previous reply:</strong> The Reviewer's regression-test and header-check requirements.</div>
+            <div><strong>Add or correct yourself:</strong> Confirm your local git branch is clean and write the exact 3 steps under <code>TASK</code>.</div>
+            <div><strong>Paste into:</strong> <strong>Local Executor (Role 4)</strong> in your IDE/terminal—then check the passing diff against your RMIT rubric before committing.</div>
+          </div>
           <pre id="example-packet-3">ID: TRIAGE-003
 ROLE: EXECUTOR
 DONE WHEN: src/export/csv_writer.py uses utf-8-sig, tests/test_export.py covers non-ASCII rows, and pytest + git diff --stat pass.
@@ -1271,16 +1419,16 @@ TASK:
       <div class="section-header">
         <h2 id="limits-heading">4. Common Traps, Privacy &amp; Uni Guardrails</h2>
         <p class="section-intro">
-          Keeping your team safe is simple if you follow two rules: protect private capstone partner data, and
-          never commit code you haven't personally seen pass a real check.
+          Keeping your team safe comes down to two habits: protect private capstone partner data, and remember
+          that AI approval is never academic approval—check every change against your RMIT rubric yourself.
         </p>
       </div>
 
       <div class="notice-box" role="note">
-        <strong>Privacy, Credentials &amp; Academic Integrity:</strong> Never paste <code>.env</code> files, API keys,
+        <strong>Privacy, Credentials &amp; Course Requirements:</strong> Never paste <code>.env</code> files, API keys,
         database passwords, student IDs, or private industry-partner datasets into external AI chat tabs. Replace real
-        values with fake placeholders (like <code>study-tracker</code> above), and follow your RMIT course rules for
-        acknowledging AI assistance in assessments.
+        values with fake placeholders (like <code>study-tracker</code> above), verify finished work against your RMIT
+        assessment spec yourself, and follow your course's AI-acknowledgment rules.
       </div>
 
       <div class="table-wrap">
@@ -1306,7 +1454,7 @@ TASK:
             <tr>
               <td>"It works!" claims without real proof</td>
               <td>Local Executor must return raw test and <code>git diff --stat</code> output</td>
-              <td>Read the diff yourself and run the final <code>git commit</code></td>
+              <td>Read the diff yourself, check course rules, and run <code>git commit</code></td>
             </tr>
             <tr>
               <td>Leaking API tokens or client data</td>
