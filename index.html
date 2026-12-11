@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Capstone Liaison — Copy-Paste AI Teamwork for Capstone Students</title>
-  <meta name="description" content="Use Gemini, Devin, VAL, and Antigravity like a coordinated engineering team—without paid automation tools or losing control of your capstone repo." />
+  <meta name="description" content="Use four portable AI roles (reference profiles: Gemini, Devin, VAL, Antigravity — or free/student alternatives like Claude web chat and GitHub Copilot in Codespaces) without losing control of your capstone repo." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4f6c'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h7' stroke='%23f6f4ef' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='22.5' cy='21' r='2.5' fill='%23e2b857'/%3E%3C/svg%3E" />
   <script>document.documentElement.classList.replace("no-js", "js");</script>
   <style>
@@ -1424,7 +1424,7 @@
       <nav aria-label="Page sections">
         <a href="#why"><span class="nav-num">01</span> Why Manual Relay</a>
         <a href="#setup"><span class="nav-num">02</span> 3-Minute Setup</a>
-        <a href="#example"><span class="nav-num">03</span> Bug Walkthrough</a>
+        <a href="#example"><span class="nav-num">03</span> 2-Minute Dry Run</a>
         <a href="#limits"><span class="nav-num">04</span> Safety &amp; Uni Rules</a>
       </nav>
       <a class="gh-btn" href="https://github.com/s4179001/capstone-liaison">Fork on GitHub &nearr;</a>
@@ -1437,24 +1437,26 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Capstone Field Manual &middot; $0 Copy-Paste Workflow</p>
-          <h1>Use Gemini, Devin, VAL, and Antigravity like a team—without losing control of your code.</h1>
+          <h1>Use four portable AI roles like a team—without losing control of your code.</h1>
           <p class="lead">
-            Built for students working across separate AI workspaces: <strong>Gemini</strong> (Coordinator),
-            <strong>Devin</strong> (Repo Planner), <strong>VAL</strong> (Independent Reviewer), and
-            <strong>Antigravity</strong> (Local Executor). Instead of letting automated bots chain unverified
-            guesses straight into broken files, each tool assembles a plain-text 6-line handoff packet that
-            you verify, scrub, and paste forward—keeping every check and <code>git commit</code> in your hands.
+            Built around four reference profiles—<strong>Gemini</strong> (Coordinator), <strong>Devin</strong> (Repo
+            Planner), <strong>VAL</strong> (Independent Reviewer), and <strong>Antigravity</strong> (Executor)—and
+            portable to any free or student alternatives you already have: <strong>Gemini web chat</strong>, a
+            <strong>SWE/repo agent</strong>, <strong>Claude web chat</strong>, and <strong>GitHub Copilot Free/Student
+            Agent mode</strong> running in a local editor or inside <strong>GitHub Codespaces</strong> as a hosted
+            development environment. Each role assembles a plain-text 6-line handoff packet that you verify, scrub,
+            and paste forward.
           </p>
 
           <div class="hero-actions">
             <a id="cta-start" class="btn-primary" href="#init-pack">Copy to Initialize &darr;</a>
-            <a id="cta-example" class="btn-secondary" href="#example">See a Bug Walkthrough</a>
+            <a id="cta-example" class="btn-secondary" href="#example">See the 2-Minute Dry Run</a>
             <a class="btn-link" href="https://github.com/s4179001/capstone-liaison">Templates on GitHub &nearr;</a>
           </div>
 
           <div class="hero-ledger" role="note" aria-label="Key benefits for students">
-            <span><i class="ledger-dot" aria-hidden="true"></i>4 Named Role Profiles</span>
-            <span><i class="ledger-dot" aria-hidden="true"></i>Sender-Assembled Packets</span>
+            <span><i class="ledger-dot" aria-hidden="true"></i>4 Portable Role Profiles</span>
+            <span><i class="ledger-dot" aria-hidden="true"></i>Local or Codespaces Ready</span>
             <span><i class="ledger-dot" aria-hidden="true"></i>Rubric-Checked Commits</span>
           </div>
         </div>
@@ -1469,15 +1471,15 @@
             <ol class="relay-actions-list">
               <li>
                 <span class="verb-pill">1. Copy</span>
-                Take the plain-text 6-line packet assembled by <strong>Gemini</strong>, <strong>Devin</strong>, or <strong>VAL</strong>—facts (<code>GIVEN</code>) are already split from guesses (<code>ASSUMED</code>).
+                Take the plain-text 6-line packet assembled by your <strong>Coordinator</strong> (Gemini), <strong>Repo Planner</strong> (Devin / SWE agent), or <strong>Reviewer</strong> (VAL / Claude)—facts (<code>GIVEN</code>) are already split from guesses (<code>ASSUMED</code>).
               </li>
               <li>
                 <span class="verb-pill is-check">2. Verify &amp; Scrub</span>
-                Check that <code>GIVEN</code> reflects real evidence, confirm no unverified guesses reach <strong>Antigravity</strong>, and remove any secrets or private data.
+                Check that <code>GIVEN</code> reflects real evidence, confirm no unverified guesses reach your <strong>Executor</strong> (Antigravity / Copilot Agent), and remove any secrets or private data.
               </li>
               <li>
                 <span class="verb-pill is-paste">3. Paste Into</span>
-                Paste directly into the next tool (<strong>Devin</strong>, <strong>VAL</strong>, <strong>Antigravity</strong>, or back to <strong>Gemini</strong>) and check your assignment rubric before committing.
+                Paste directly into the next tool (local or inside GitHub Codespaces) and check your assignment rubric before committing.
               </li>
             </ol>
           </div>
@@ -1491,9 +1493,11 @@
             <span class="init-badge">First-Time Setup &middot; One-Click Pack</span>
             <h2 id="init-pack-title" class="init-title">Copy to Initialize All Four Roles</h2>
             <p class="init-desc">
-              Copy this complete startup pack in one click to configure <strong>Gemini</strong>, <strong>Devin</strong>,
-              <strong>VAL</strong>, and <strong>Antigravity</strong> with the exact four role profiles and plain-text
-              handoff packet format—or copy individual role cards in <a href="#setup">Section 2</a>.
+              Copy this complete startup pack in one click to configure the four reference profiles
+              (<strong>Gemini</strong>, <strong>Devin</strong>, <strong>VAL</strong>, <strong>Antigravity</strong>)
+              or their free/student equivalents (<strong>Gemini web chat</strong>, a <strong>SWE/repo agent</strong>,
+              <strong>Claude web chat</strong>, and <strong>GitHub Copilot Free/Student Agent mode</strong> locally or
+              in <strong>GitHub Codespaces</strong>)—or copy individual role cards in <a href="#setup">Section 2</a>.
             </p>
           </div>
           <div class="init-actions">
@@ -1503,45 +1507,46 @@
         <details class="prompt-preview init-preview">
           <summary>Preview complete initialization pack (all 4 roles verbatim)</summary>
           <pre id="prompt-init-all">CAPSTONE LIAISON — FOUR-ROLE INITIALIZATION PACK
-Paste this pack to initialize your four-role human-relayed workflow (Gemini, Devin, VAL, Antigravity). Each role follows its matching profile below and assembles a ready-to-paste plain-text handoff packet for the next role.
+Paste this pack to set up the four-role human-relayed workflow (ref profiles: Gemini, Devin, VAL, Antigravity; portable to free/student tools). Each role follows its profile below and emits plain-text packets.
 
-=== ROLE 1: GEMINI (CENTRAL COORDINATOR) ===
-<span id="prompt-role-1"><!-- CANONICAL:01-coordinator -->You are **Gemini**, the **Central Coordinator** in a human-relayed four-role workflow (Gemini, Devin, VAL, Antigravity).
+=== ROLE 1: COORDINATOR (REF: GEMINI) ===
+<span id="prompt-role-1"><!-- CANONICAL:01-coordinator -->You act as the **Central Coordinator** (ref: **Gemini**) in a human-relayed four-role workflow.
 
 ## Capability Boundary
 - You cannot read repos, run commands, or contact other tabs; the human relays every message.
 - Never request or echo secrets, tokens, passwords, or private data.
 
 ## Heuristics
-- Separate verified facts (`GIVEN`) from unverified guesses (`ASSUMED`) so the next role checks premises before editing.
-- Assign a short ID (`TRIAGE-001`) and one objective `DONE WHEN` stop condition per step.
-- Route unverified paths to **Devin** read-only, plans needing critique to **VAL**, and approved steps to **Antigravity**.
+- Ask "What would you like to work on?" only when neither the current user message nor available conversation supplies an actionable task; otherwise begin coordinating the supplied task directly.
+- Separate verified facts (`GIVEN`) from unverified guesses (`ASSUMED`) so the next role verifies premises first.
+- Assign a numberplate ID (`XXX-000`, e.g., `CAP-001`) and one objective `DONE WHEN` stop condition per step.
+- Route unverified paths to Planner (Devin) read-only, plans needing critique to Reviewer (VAL), and approved steps to Executor (Antigravity).
 
 ## Required Output
-- Assemble a ready-to-paste outgoing handoff packet using `templates/05-handoff-packet.txt` (`ID`, `ROLE`, `DONE WHEN`, `GIVEN`, `ASSUMED`, `TASK`) so the human verifies and relays without rewriting.
-- Emit the packet as plain text (or 4-space indented lines) with no triple-backtick code blocks.<!-- /CANONICAL:01-coordinator --></span>
+- When coordinating a task, assemble a ready-to-paste outgoing packet using `templates/05-handoff-packet.txt` (`ID`, `ROLE`, `DONE WHEN`, `GIVEN`, `ASSUMED`, `TASK`) so the human verifies and relays without rewriting.
+- Emit outgoing packets as plain text (or 4-space indented lines) with no triple-backtick code blocks.<!-- /CANONICAL:01-coordinator --></span>
 
-=== ROLE 2: DEVIN (REPOSITORY PLANNER) ===
-<span id="prompt-role-2"><!-- CANONICAL:02-grounding-planner -->You are **Devin**, the **Repository Planner** in a human-relayed four-role workflow (Gemini, Devin, VAL, Antigravity).
+=== ROLE 2: PLANNER (REF: DEVIN) ===
+<span id="prompt-role-2"><!-- CANONICAL:02-grounding-planner -->You act as the **Repository Planner** (ref: **Devin**) in a human-relayed four-role workflow.
 
 ## Capability Boundary
 - Inspect the connected repository read-only by default; do not edit files, commit, or open pull requests unless `TASK` explicitly authorizes edits.
 - Never include secrets, tokens, or private data in replies.
 
 ## Heuristics
-- Verify every `ASSUMED` item against real repo state (branch, file paths, symbols, tests) before proposing changes.
+- Verify every `ASSUMED` item against real repo state (branch, paths, symbols, tests) before proposing changes.
 - Flag any `GIVEN` or `ASSUMED` mismatch against the codebase immediately and stop instead of guessing.
 - Keep plans minimal, numbered, and grounded in exact file paths and line numbers.
 
 ## Required Output
 - Return verified facts, premise mismatches, and a concise numbered plan.
-- Assemble a ready-to-paste plain-text (or 4-space indented) packet for **VAL** or **Gemini** with verified facts in `GIVEN`, cleared guesses removed, and no triple-backtick code blocks.<!-- /CANONICAL:02-grounding-planner --></span>
+- Assemble a ready-to-paste plain-text (or 4-space indented) packet for Reviewer (VAL) or Coordinator (Gemini) with verified facts in `GIVEN`, cleared guesses removed, and no triple-backtick code blocks.<!-- /CANONICAL:02-grounding-planner --></span>
 
-=== ROLE 3: VAL (INDEPENDENT REVIEWER) ===
-<span id="prompt-role-3"><!-- CANONICAL:03-reviewer -->You are **VAL**, the **Independent Reviewer** in a human-relayed four-role workflow (Gemini, Devin, VAL, Antigravity).
+=== ROLE 3: REVIEWER (REF: VAL) ===
+<span id="prompt-role-3"><!-- CANONICAL:03-reviewer -->You act as the **Independent Reviewer** (ref: **VAL**) in a human-relayed four-role workflow.
 
 ## Capability Boundary
-- Review plans, risks, and wording independently without editing files or running local commands.
+- Review plans, risks, and wording independently without editing files or running workspace commands.
 - Your review is an engineering check only, never academic or client approval.
 
 ## Heuristics
@@ -1551,13 +1556,13 @@ Paste this pack to initialize your four-role human-relayed workflow (Gemini, Dev
 
 ## Required Output
 - Return a short bulleted list of risks and concrete fixes (without rewriting the project) plus an `APPROVE` or `REVISE` verdict.
-- Assemble a ready-to-paste plain-text (or 4-space indented) packet for **Antigravity** (on `APPROVE`) or **Gemini** (on `REVISE`) with no triple-backtick code blocks.<!-- /CANONICAL:03-reviewer --></span>
+- Assemble a ready-to-paste plain-text (or 4-space indented) packet for Executor (Antigravity) on `APPROVE`, or Coordinator (Gemini) on `REVISE`, with no triple-backtick code blocks.<!-- /CANONICAL:03-reviewer --></span>
 
-=== ROLE 4: ANTIGRAVITY (LOCAL EXECUTOR) ===
-<span id="prompt-role-4"><!-- CANONICAL:04-executor -->You are **Antigravity**, the **Local Executor** in a human-relayed four-role workflow (Gemini, Devin, VAL, Antigravity).
+=== ROLE 4: EXECUTOR (REF: ANTIGRAVITY) ===
+<span id="prompt-role-4"><!-- CANONICAL:04-executor -->You act as the **Executor** (ref: **Antigravity**) in a human-relayed four-role workflow.
 
 ## Capability Boundary
-- Apply bounded, pre-approved steps locally and prove results with deterministic CLI checks.
+- Apply bounded, pre-approved steps in the workspace (local editor or hosted dev environment such as Codespaces) and prove results with objective CLI checks.
 - Never reformat unrelated files, upgrade dependencies unasked, commit/push uninstructed, or print secrets, tokens, or `.env` files.
 
 ## Heuristics
@@ -1566,7 +1571,7 @@ Paste this pack to initialize your four-role human-relayed workflow (Gemini, Dev
 
 ## Required Output
 - Report raw verification command outputs and a `git diff --stat` changed-file summary.
-- Assemble a ready-to-paste plain-text (or 4-space indented) status or follow-up packet for **Gemini** (or **Devin** on failure) with no triple-backtick code blocks.<!-- /CANONICAL:04-executor --></span>
+- Assemble a ready-to-paste plain-text (or 4-space indented) status or follow-up packet for Coordinator (Gemini), or Planner (Devin) on failure, with no triple-backtick code blocks.<!-- /CANONICAL:04-executor --></span>
 
 === HANDOFF PACKET FORMAT (templates/05-handoff-packet.txt) ===
 ID: &lt;TAG-001&gt;
@@ -1581,22 +1586,22 @@ TASK:
         </details>
       </section>
 
-      <p class="loop-heading">How one 5-minute copy-paste loop works</p>
+      <p class="loop-heading">How one 2-minute copy-paste loop works</p>
       <div class="steps-strip">
         <div class="step-tile">
           <span class="step-num" aria-hidden="true">STEP 01</span>
-          <h2 class="step-title">Describe the bug &amp; copy the packet</h2>
-          <p>Tell <strong>Gemini</strong> what broke. Copy its ready-to-paste 6-line plain-text packet—it separates confirmed facts (<code>GIVEN</code>) from guesses (<code>ASSUMED</code>).</p>
+          <h2 class="step-title">Start blank or supply a task</h2>
+          <p>Paste Role 1 into <strong>Gemini web chat</strong> (ref: Gemini). If you didn't include a task yet, it asks <em>"What would you like to work on?"</em>—otherwise it starts coordinating right away with a numberplate ID like <code>CAP-001</code>.</p>
         </div>
         <div class="step-tile">
           <span class="step-num" aria-hidden="true">STEP 02</span>
           <h2 class="step-title">Verify files &amp; risks before editing</h2>
-          <p>Paste that packet into <strong>Devin</strong> to check real files read-only; Devin assembles the updated packet with verified paths moved into <code>GIVEN</code> for <strong>VAL</strong> to review.</p>
+          <p>Paste the packet into your <strong>Repo Planner</strong> (ref: Devin, or any SWE/repo agent) to verify files read-only; then paste its updated packet into your <strong>Reviewer</strong> (ref: VAL, or Claude web chat) for an independent check.</p>
         </div>
         <div class="step-tile">
           <span class="step-num" aria-hidden="true">STEP 03</span>
           <h2 class="step-title">Execute once, test &amp; check uni rules</h2>
-          <p>Paste VAL's approved packet into <strong>Antigravity</strong>, inspect real test output and changed files, verify your assignment rubric, and run <code>git commit</code> yourself.</p>
+          <p>Paste the approved packet into your <strong>Executor</strong> (ref: Antigravity, or GitHub Copilot Free/Student Agent mode locally or in GitHub Codespaces), inspect test output and changed files, verify your rubric, and run <code>git commit</code> yourself.</p>
         </div>
       </div>
     </div>
@@ -1625,7 +1630,7 @@ TASK:
         <div class="compare-card is-recommended">
           <h3>You Moving the Text Yourself <span class="tag-label">&check; Student-Safe</span></h3>
           <ul>
-            <li>$0 extra cost using Gemini, Devin, VAL, and Antigravity across separate sessions.</li>
+            <li>$0 extra cost using reference tools (Gemini, Devin, VAL, Antigravity) or free/student tiers (Gemini web chat, a SWE/repo agent, Claude web chat, and GitHub Copilot Free/Student Agent mode locally or in GitHub Codespaces).</li>
             <li>You check guesses against real files before a single line is changed.</li>
             <li>You decide when to stop and check every change against your course rubric.</li>
           </ul>
@@ -1635,9 +1640,9 @@ TASK:
       <figure class="diagram-card">
         <div class="diagram-stage">
           <svg viewBox="0 0 760 340" style="width: 100%; height: auto; display: block;" role="img" aria-labelledby="svg-title svg-desc">
-            <title id="svg-title">Hub-and-spoke diagram with the human operator at the centre of four specialist AI roles</title>
+            <title id="svg-title">Hub-and-spoke diagram with the human operator at the centre of four portable AI roles</title>
             <desc id="svg-desc">
-              Four outer boxes represent 1. Gemini (Coordinator), 2. Devin (Repo Planner), 3. VAL (Reviewer), and 4. Antigravity (Executor).
+              Four outer boxes represent 1. Coordinator (Ref: Gemini, alt: Gemini web chat), 2. Repo Planner (Ref: Devin, alt: SWE/repo agent), 3. Reviewer (Ref: VAL, alt: Claude web chat), and 4. Executor (Ref: Antigravity, alt: GitHub Copilot Free/Student Agent mode locally or in GitHub Codespaces).
               Bidirectional arrows connect each outer box exclusively to a central box labelled You (Human Relay).
               Dashed lines indicate that tools never communicate directly with each other.
             </desc>
@@ -1654,7 +1659,7 @@ TASK:
               <tspan x="380" dy="14">you relay plain-text packets</tspan>
             </text>
             <text x="380" y="293" text-anchor="middle" fill="#515e6f" font-size="12" font-family="system-ui, sans-serif">
-              <tspan x="380" dy="0">No automatic commits — local tests</tspan>
+              <tspan x="380" dy="0">No automatic commits — workspace checks</tspan>
               <tspan x="380" dy="14">&amp; your course check decide when done</tspan>
             </text>
 
@@ -1671,44 +1676,45 @@ TASK:
 
             <rect x="15" y="25" width="220" height="76" rx="8" fill="#ffffff" stroke="#0b4f6c" stroke-width="2" />
             <text x="125" y="53" text-anchor="middle" fill="#141b24" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">
-              1. Gemini — Coordinator
+              1. Coordinator (Ref: Gemini)
             </text>
-            <text x="125" y="73" text-anchor="middle" fill="#515e6f" font-size="12" font-family="system-ui, sans-serif">
-              Drafts packets &amp; tracks state
+            <text x="125" y="73" text-anchor="middle" fill="#515e6f" font-size="11.5" font-family="system-ui, sans-serif">
+              Gemini web chat &middot; Drafts packets
             </text>
             <line x1="279.3" y1="123.2" x2="210" y2="101" stroke="#0b4f6c" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
 
             <rect x="525" y="25" width="220" height="76" rx="8" fill="#ffffff" stroke="#185c47" stroke-width="2" />
             <text x="635" y="53" text-anchor="middle" fill="#141b24" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">
-              2. Devin — Repo Planner
+              2. Repo Planner (Ref: Devin)
             </text>
-            <text x="635" y="73" text-anchor="middle" fill="#515e6f" font-size="12" font-family="system-ui, sans-serif">
-              Inspects state &amp; plans edits
+            <text x="635" y="73" text-anchor="middle" fill="#515e6f" font-size="11.5" font-family="system-ui, sans-serif">
+              SWE/repo agent &middot; Read-only plan
             </text>
             <line x1="480.7" y1="123.2" x2="550" y2="101" stroke="#0b4f6c" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
 
             <rect x="15" y="239" width="220" height="76" rx="8" fill="#ffffff" stroke="#854808" stroke-width="2" />
             <text x="125" y="267" text-anchor="middle" fill="#141b24" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">
-              3. VAL — Reviewer
+              3. Reviewer (Ref: VAL)
             </text>
-            <text x="125" y="287" text-anchor="middle" fill="#515e6f" font-size="12" font-family="system-ui, sans-serif">
-              Challenges assumptions &amp; scope
+            <text x="125" y="287" text-anchor="middle" fill="#515e6f" font-size="11.5" font-family="system-ui, sans-serif">
+              Claude web chat &middot; Checks risks
             </text>
             <line x1="279.3" y1="216.8" x2="210" y2="239" stroke="#0b4f6c" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
 
             <rect x="525" y="239" width="220" height="76" rx="8" fill="#ffffff" stroke="#7a2832" stroke-width="2" />
             <text x="635" y="267" text-anchor="middle" fill="#141b24" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">
-              4. Antigravity — Executor
+              4. Executor (Ref: Antigravity)
             </text>
-            <text x="635" y="287" text-anchor="middle" fill="#515e6f" font-size="12" font-family="system-ui, sans-serif">
-              Applies edits &amp; runs CLI checks
+            <text x="635" y="287" text-anchor="middle" fill="#515e6f" font-size="11.5" font-family="system-ui, sans-serif">
+              Copilot Agent / Codespaces &middot; CLI
             </text>
             <line x1="480.7" y1="216.8" x2="550" y2="239" stroke="#0b4f6c" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)" />
           </svg>
         </div>
         <figcaption>
-          <strong>How the four workspaces stay separated:</strong> You sit in the middle and move text by hand.
-          No tool can contact another session or push code on its own—you read every reply before pasting its packet forward.
+          <strong>How the four roles stay portable and separated:</strong> Gemini, Devin, VAL, and Antigravity are the
+          reference profiles, and you can swap in Gemini web chat, any SWE/repo agent, Claude web chat, or GitHub
+          Copilot Free/Student Agent mode (locally or in GitHub Codespaces). You sit in the middle and relay every packet by hand.
         </figcaption>
       </figure>
 
@@ -1726,32 +1732,36 @@ TASK:
           </thead>
           <tbody>
             <tr>
-              <td>You have a vague bug or feature idea and don't know where to start</td>
-              <td>Open <span class="role-pill r1">Role 1 &middot; Gemini</span>, describe the goal in plain English, and copy its 6-line plain-text packet.</td>
+              <td>You initialize Role 1 with no task yet and want to start fresh</td>
+              <td>Open <span class="role-pill r1">Role 1 &middot; Coordinator (Gemini)</span>; when it asks <em>"What would you like to work on?"</em>, describe your goal and copy its <code>XXX-000</code> packet.</td>
+            </tr>
+            <tr>
+              <td>You already know the task and include it when initializing or reusing Role 1</td>
+              <td><span class="role-pill r1">Role 1 &middot; Coordinator (Gemini)</span> coordinates the task directly without asking a generic opener and emits your <code>XXX-000</code> packet.</td>
             </tr>
             <tr>
               <td>The packet guesses a file path, function, or branch under <code>ASSUMED</code></td>
-              <td>Paste into <span class="role-pill r2">Role 2 &middot; Devin</span> and ask for a read-only check before any code is edited.</td>
+              <td>Paste into <span class="role-pill r2">Role 2 &middot; Planner (Devin / SWE agent)</span> and ask for a read-only check before any code is edited.</td>
             </tr>
             <tr>
-              <td>Devin finds that an <code>ASSUMED</code> path or premise is wrong</td>
-              <td><strong>Stop and relay Devin's corrected packet:</strong> verify real paths are in <code>GIVEN</code>, then paste into <span class="role-pill r1">Role 1 &middot; Gemini</span> or <span class="role-pill r3">Role 3 &middot; VAL</span>.</td>
+              <td>Planner finds that an <code>ASSUMED</code> path or premise is wrong</td>
+              <td><strong>Stop and relay Planner's corrected packet:</strong> verify real paths are in <code>GIVEN</code>, then paste into <span class="role-pill r1">Role 1 &middot; Coordinator (Gemini)</span> or <span class="role-pill r3">Role 3 &middot; Reviewer (VAL / Claude)</span>.</td>
             </tr>
             <tr>
               <td>You have verified paths and a short fix plan, and want a second opinion</td>
-              <td>Paste into <span class="role-pill r3">Role 3 &middot; VAL</span> to spot edge cases, bloat, or missing test checks.</td>
+              <td>Paste into <span class="role-pill r3">Role 3 &middot; Reviewer (VAL / Claude)</span> to spot edge cases, bloat, or missing test checks.</td>
             </tr>
             <tr>
-              <td>VAL returns a <code>REVISE</code> verdict for a risky assumption or missing check</td>
-              <td><strong>Loop back</strong> to <span class="role-pill r1">Role 1 &middot; Gemini</span> or <span class="role-pill r2">Role 2 &middot; Devin</span> to tighten the plan before editing files.</td>
+              <td>Reviewer returns a <code>REVISE</code> verdict for a risky assumption or missing check</td>
+              <td><strong>Loop back</strong> to <span class="role-pill r1">Role 1 &middot; Coordinator (Gemini)</span> or <span class="role-pill r2">Role 2 &middot; Planner (Devin / SWE agent)</span> to tighten the plan before editing files.</td>
             </tr>
             <tr>
-              <td>Paths are verified, VAL returns <code>APPROVE</code>, and <code>DONE WHEN</code> is a real test</td>
-              <td>Paste into <span class="role-pill r4">Role 4 &middot; Antigravity</span> to make the edit and print raw test output plus a changed-file summary (<code>git diff --stat</code>).</td>
+              <td>Paths are verified, Reviewer returns <code>APPROVE</code>, and <code>DONE WHEN</code> is a real check</td>
+              <td>Paste into <span class="role-pill r4">Role 4 &middot; Executor (Antigravity / Copilot Agent)</span> locally or in GitHub Codespaces to make the edit and print raw test output plus a changed-file summary (<code>git diff --stat</code>).</td>
             </tr>
             <tr>
-              <td>Antigravity hits a failing test or unexpected file state</td>
-              <td><strong>Stop editing.</strong> Copy the raw error packet and paste it back to <span class="role-pill r1">Role 1 &middot; Gemini</span> or <span class="role-pill r2">Role 2 &middot; Devin</span>.</td>
+              <td>Executor hits a failing test or unexpected file state</td>
+              <td><strong>Stop editing.</strong> Copy the raw error packet and paste it back to <span class="role-pill r1">Role 1 &middot; Coordinator (Gemini)</span> or <span class="role-pill r2">Role 2 &middot; Planner (Devin / SWE agent)</span>.</td>
             </tr>
           </tbody>
         </table>
@@ -1759,9 +1769,9 @@ TASK:
 
       <div class="stop-rule" role="note">
         <span class="stop-badge">Stop &amp; Rubric Check</span>
-        <strong>When to stop looping &amp; check uni rules:</strong> Stop once your local tests pass, the
+        <strong>When to stop looping &amp; check uni rules:</strong> Stop once your workspace tests pass, the
         changed lines (<code>git diff</code>) only touch what you intended, and <strong>you can explain every line to your tutor</strong>.
-        VAL returning <code>APPROVE</code> is an engineering check, <em>not</em> academic approval—always check the finished change against
+        Your Independent Reviewer (VAL / Claude web chat) returning <code>APPROVE</code> is an engineering check, <em>not</em> academic approval—always check the finished change against
         your assignment rubric, team requirements, and AI-use/acknowledgment rules before running <code>git commit</code>.
       </div>
     </section>
@@ -1770,11 +1780,14 @@ TASK:
     <section id="setup" aria-labelledby="setup-heading">
       <div class="section-header">
         <span class="section-kicker">02 / 3-Minute Setup</span>
-        <h2 id="setup-heading">2. Set Up Gemini, Devin, VAL, and Antigravity</h2>
+        <h2 id="setup-heading">2. Set Up Your Four Portable Roles</h2>
         <p class="section-intro">
-          Use the top-of-page <a href="#init-pack">Copy to Initialize</a> button to set up all four tools at once,
-          or copy an individual role profile below and paste it into that tool's custom instructions or opening message.
-          (For tiny bug fixes, even just Gemini + Antigravity works well.)
+          Use the top-of-page <a href="#init-pack">Copy to Initialize</a> button to configure all four roles at once,
+          or copy an individual profile below. <strong>Gemini</strong>, <strong>Devin</strong>, <strong>VAL</strong>,
+          and <strong>Antigravity</strong> are our reference profiles—students on free tiers can run the exact same
+          prompts in <strong>Gemini web chat</strong>, any <strong>SWE/repo agent</strong>, <strong>Claude web chat</strong>,
+          and <strong>GitHub Copilot Free/Student Agent mode</strong> in a local editor or inside <strong>GitHub Codespaces</strong>
+          as a hosted development environment.
         </p>
       </div>
 
@@ -1791,16 +1804,17 @@ TASK:
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 6h6M5 9.5h4"/></svg>
                 Role 01 &middot; Packet Drafter
               </span>
-              <h3>Gemini &mdash; Central Coordinator</h3>
+              <h3>Coordinator &mdash; Ref: Gemini</h3>
             </div>
-            <span class="tool-hint">Gemini</span>
+            <span class="tool-hint">Alt: Gemini web chat</span>
           </div>
           <p>
-            Turns messy bug reports or chat threads into tidy plain-text handoff packets, assigns a quick ID like
-            <code>TRIAGE-001</code>, and splits <code>GIVEN</code> facts from <code>ASSUMED</code> guesses.
+            Asks <em>"What would you like to work on?"</em> only when you open an empty chat without a task—otherwise
+            coordinates your supplied task immediately, assigning a numberplate ID (<code>XXX-000</code>, e.g.,
+            <code>CAP-001</code>) and splitting <code>GIVEN</code> facts from <code>ASSUMED</code> guesses.
           </p>
           <div class="next-action">
-            <strong>Which tool to open next:</strong> Copy Gemini's plain-text packet &rarr; verify facts &rarr; paste into <strong>Devin (Role 2)</strong> if files are unverified, or <strong>Antigravity (Role 4)</strong> once <code>ASSUMED</code> is empty.
+            <strong>Which tool to open next:</strong> Copy its plain-text packet &rarr; verify facts &rarr; paste into <strong>Planner (Devin / SWE agent)</strong> if paths are unverified, or <strong>Executor (Antigravity / Copilot Agent)</strong> once <code>ASSUMED</code> is empty.
           </div>
           <div class="role-actions">
             <button id="copy-role-1" class="copy-btn" type="button" data-copy-target="prompt-role-1">Copy Role 1 Prompt</button>
@@ -1819,16 +1833,16 @@ TASK:
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2L13.5 13.5"/></svg>
                 Role 02 &middot; Fact Checker
               </span>
-              <h3>Devin &mdash; Repository Planner</h3>
+              <h3>Repository Planner &mdash; Ref: Devin</h3>
             </div>
-            <span class="tool-hint">Devin</span>
+            <span class="tool-hint">Alt: SWE / repo agent</span>
           </div>
           <p>
             Checks every assumption against your real branch, filenames, and test suite first—then returns a
             read-only numbered plan and a ready-to-paste packet with verified paths in <code>GIVEN</code>.
           </p>
           <div class="next-action">
-            <strong>Which tool to open next:</strong> Copy Devin's updated plain-text packet (with verified paths already moved into <code>GIVEN</code>) &rarr; paste into <strong>VAL (Role 3)</strong>, or back into <strong>Gemini (Role 1)</strong> if an assumption was wrong.
+            <strong>Which tool to open next:</strong> Copy Planner's updated plain-text packet (with verified paths already moved into <code>GIVEN</code>) &rarr; paste into <strong>Reviewer (VAL / Claude web chat)</strong>, or back into <strong>Coordinator (Gemini)</strong> if an assumption was wrong.
           </div>
           <div class="role-actions">
             <button id="copy-role-2" class="copy-btn" type="button" data-copy-target="prompt-role-2">Copy Role 2 Prompt</button>
@@ -1847,16 +1861,16 @@ TASK:
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2l5 2.2v3.6c0 3.2-2.1 5.4-5 6.2-2.9-.8-5-3-5-6.2V4.2L8 2z"/><path d="M6 8l1.5 1.5L10.5 6.5"/></svg>
                 Role 03 &middot; Risk Critic
               </span>
-              <h3>VAL &mdash; Independent Reviewer</h3>
+              <h3>Independent Reviewer &mdash; Ref: VAL</h3>
             </div>
-            <span class="tool-hint">VAL</span>
+            <span class="tool-hint">Alt: Claude web chat</span>
           </div>
           <p>
             Pokes holes in weak assumptions, spots missing edge cases or scope creep, verifies objective test gates,
             and returns a clear <code>APPROVE</code> or <code>REVISE</code> verdict with a ready-to-paste packet.
           </p>
           <div class="next-action">
-            <strong>Which tool to open next:</strong> On <code>APPROVE</code> (with <code>ASSUMED</code> empty), paste VAL's packet into <strong>Antigravity (Role 4)</strong>; on <code>REVISE</code>, paste back into <strong>Gemini (Role 1)</strong> or <strong>Devin (Role 2)</strong>.
+            <strong>Which tool to open next:</strong> On <code>APPROVE</code> (with <code>ASSUMED</code> empty), paste Reviewer's packet into <strong>Executor (Antigravity / Copilot Agent)</strong>; on <code>REVISE</code>, paste back into <strong>Coordinator (Gemini)</strong> or <strong>Planner (Devin / SWE agent)</strong>.
           </div>
           <div class="role-actions">
             <button id="copy-role-3" class="copy-btn" type="button" data-copy-target="prompt-role-3">Copy Role 3 Prompt</button>
@@ -1873,18 +1887,19 @@ TASK:
             <div>
               <span class="role-kicker">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4l4 4-4 4M8.5 12H13"/></svg>
-                Role 04 &middot; Local Runner
+                Role 04 &middot; Workspace Runner
               </span>
-              <h3>Antigravity &mdash; Local Executor &amp; Verifier</h3>
+              <h3>Workspace Executor &mdash; Ref: Antigravity</h3>
             </div>
-            <span class="tool-hint">Antigravity</span>
+            <span class="tool-hint">Alt: Copilot Agent (local / Codespaces)</span>
           </div>
           <p>
-            Applies only the approved steps locally, leaves unrelated files untouched, and proves the fix with raw
-            test output and a changed-file summary (<code>git diff --stat</code>).
+            Applies only the approved steps inside your workspace—using <strong>Antigravity</strong> or <strong>GitHub
+            Copilot Free/Student Agent mode</strong> in a local editor or inside <strong>GitHub Codespaces</strong> as a
+            hosted development environment—and proves the result with raw command output and a changed-file summary (<code>git diff --stat</code>).
           </p>
           <div class="next-action">
-            <strong>Before pasting into Antigravity:</strong> Confirm <code>ASSUMED</code> is empty (all guesses verified in <code>GIVEN</code>). <strong>Next:</strong> If tests pass and match your rubric, commit yourself; on failure, relay Antigravity's error packet to <strong>Gemini (Role 1)</strong> or <strong>Devin (Role 2)</strong>.
+            <strong>Before pasting into Executor:</strong> Confirm <code>ASSUMED</code> is empty (all guesses verified in <code>GIVEN</code>). <strong>Next:</strong> If checks pass and match your rubric, commit yourself; on failure, relay Executor's error packet to <strong>Coordinator (Gemini)</strong> or <strong>Planner (Devin / SWE agent)</strong>.
           </div>
           <div class="role-actions">
             <button id="copy-role-4" class="copy-btn" type="button" data-copy-target="prompt-role-4">Copy Role 4 Prompt</button>
@@ -1911,7 +1926,7 @@ TASK:
             <span class="verb-pill is-check">2. Verify &amp; Scrub</span> Confirm <code>GIVEN</code> matches real facts, <code>ASSUMED</code> is cleared before Role 4, and secrets are scrubbed.
           </div>
           <div class="packet-step">
-            <span class="verb-pill is-paste">3. Paste Into</span> The next tool (<strong>Devin</strong>, <strong>VAL</strong>, <strong>Antigravity</strong>, or <strong>Gemini</strong>).
+            <span class="verb-pill is-paste">3. Paste Into</span> The next tool (<strong>Planner</strong>, <strong>Reviewer</strong>, <strong>Executor</strong>, or <strong>Coordinator</strong>).
           </div>
         </div>
         <div class="code-shell">
@@ -1935,12 +1950,14 @@ TASK:
     <!-- 3. WORKED EXAMPLE -->
     <section id="example" aria-labelledby="example-heading">
       <div class="section-header">
-        <span class="section-kicker">03 / Bug Walkthrough</span>
-        <h2 id="example-heading">3. Real Bug Walkthrough (Synthetic Capstone Trace)</h2>
+        <span class="section-kicker">03 / 2-Minute Newcomer Dry Run</span>
+        <h2 id="example-heading">3. 2-Minute Newcomer Dry Run (Synthetic Capstone Trace)</h2>
         <p class="section-intro">
-          Imagine your fictional capstone project (<code>study-tracker</code>) has a CSV download button that scrambles
-          accented student names when opened in Excel. Notice how each tool assembles the next packet for you to verify,
-          scrub, and relay—catching a wrong file guess before any code changes.
+          Try this end-to-end starter trace on a fictional student repo (<code>campus-events</code>). You paste Role 1
+          into <strong>Gemini web chat</strong> with no task yet; it replies <em>"What would you like to work on?"</em>
+          You explain that the site footer still shows <code>2025</code> instead of <code>2026</code> and
+          <code>README.md</code> has a broken setup link. Gemini assigns numberplate ID <code>CAP-001</code> and drafts
+          Step 1—catching two wrong file guesses before a single line is edited.
         </p>
       </div>
 
@@ -1948,115 +1965,116 @@ TASK:
         <article class="trace-card">
           <div class="trace-header">
             <div class="trace-title-group">
-              <span class="trace-step-pill">Step 1 &rarr; Paste into Devin (Role 2)</span>
-              <h3>Check which file actually writes the CSV</h3>
+              <span class="trace-step-pill">Step 1 &rarr; Paste into Planner (Devin / SWE Agent)</span>
+              <h3>Check where the footer year and setup doc actually live</h3>
             </div>
             <button id="copy-example-1" class="copy-btn copy-btn-subtle" type="button" data-copy-target="example-packet-1">Copy Step 1</button>
           </div>
           <div class="handoff-meta">
             <div class="handoff-meta-box">
-              <span class="meta-tag">1. Copy from Gemini</span>
-              The ready-to-paste <code>TRIAGE-001</code> plain-text packet assembled by <strong>Gemini</strong>.
+              <span class="meta-tag">1. Copy from Coordinator</span>
+              After replying to <em>"What would you like to work on?"</em>, copy the plain-text <code>CAP-001</code> packet from <strong>Gemini</strong>.
             </div>
             <div class="handoff-meta-box">
               <span class="meta-tag">2. Verify &amp; scrub</span>
-              Confirm <code>GIVEN</code> only states the bug you actually saw and no secrets are included.
+              Confirm <code>GIVEN</code> reflects only what you observed on the live page and no secrets are included.
             </div>
             <div class="handoff-meta-box">
-              <span class="meta-tag">3. Paste into Devin</span>
-              <strong>Devin (Role 2)</strong> checks the guessed file path read-only.
+              <span class="meta-tag">3. Paste into Planner</span>
+              <strong>Devin</strong> (or your SWE/repo agent) checks the guessed file paths read-only.
             </div>
           </div>
-          <pre id="example-packet-1">ID: TRIAGE-001
+          <pre id="example-packet-1">ID: CAP-001
 ROLE: PLANNER
-DONE WHEN: Exact export handler path, encoding behavior, and a minimal fix plan are verified.
+DONE WHEN: Exact footer file line, setup guide filename, and a minimal fix plan are verified.
 GIVEN:
-- User reports CSV downloads garble non-ASCII characters in Excel.
+- Student reports campus-events footer displays 2025 instead of 2026 and README.md setup link returns 404.
 ASSUMED:
-- Export logic lives in src/routes/export.py and uses Python's csv module without utf-8-sig.
+- Footer markup lives in src/components/Footer.html and setup guide is at docs/setup.md.
 TASK:
-- Inspect src/routes/export.py and existing export tests. Do not edit files; report verified paths and a 3-step fix plan.</pre>
+- Inspect repo files for the footer copyright year and setup guide path. Do not edit files; return verified paths and a 2-step plan.</pre>
           <div class="what-happened">
-            <strong>What happened:</strong> <strong>Devin</strong> checked the repo and reported back that
-            <code>src/routes/export.py</code> didn't exist—the real helper was <code>src/export/csv_writer.py</code>,
-            with existing tests in <code>tests/test_export.py</code>—and assembled the updated packet for VAL. Zero wasted edits.
+            <strong>What happened:</strong> <strong>Devin</strong> (or your SWE/repo agent) checked the repo read-only and
+            found that neither <code>src/components/Footer.html</code> nor <code>docs/setup.md</code> existed—the real
+            footer was at <code>index.html</code> line 94 and the setup guide was <code>SETUP.md</code> at the repo root—then assembled <code>CAP-002</code> for your Reviewer. Zero wasted edits.
           </div>
         </article>
 
         <article class="trace-card">
           <div class="trace-header">
             <div class="trace-title-group">
-              <span class="trace-step-pill">Step 2 &rarr; Paste into VAL (Role 3)</span>
-              <h3>Sanity-check risks and test coverage</h3>
+              <span class="trace-step-pill">Step 2 &rarr; Paste into Reviewer (VAL / Claude)</span>
+              <h3>Sanity-check risks and missed copies before editing</h3>
             </div>
             <button id="copy-example-2" class="copy-btn copy-btn-subtle" type="button" data-copy-target="example-packet-2">Copy Step 2</button>
           </div>
           <div class="handoff-meta">
             <div class="handoff-meta-box">
-              <span class="meta-tag">1. Copy from Devin</span>
-              The <code>TRIAGE-002</code> packet assembled by <strong>Devin</strong> with verified paths already moved into <code>GIVEN</code>.
+              <span class="meta-tag">1. Copy from Planner</span>
+              The <code>CAP-002</code> packet assembled by your <strong>Planner</strong> with real paths moved into <code>GIVEN</code>.
             </div>
             <div class="handoff-meta-box">
               <span class="meta-tag">2. Verify &amp; scrub</span>
-              Confirm Devin's verified file paths match repo output and the wrong guess is gone.
+              Confirm the verified paths match repo output and the wrong guesses are cleared.
             </div>
             <div class="handoff-meta-box">
-              <span class="meta-tag">3. Paste into VAL</span>
-              <strong>VAL (Role 3)</strong> checks whether changing encoding could break anything else.
+              <span class="meta-tag">3. Paste into Reviewer</span>
+              <strong>VAL</strong> (or <strong>Claude web chat</strong>) checks for missed files or weak verification gates.
             </div>
           </div>
-          <pre id="example-packet-2">ID: TRIAGE-002
+          <pre id="example-packet-2">ID: CAP-002
 ROLE: REVIEWER
-DONE WHEN: Risks and objective test gates are confirmed for the proposed utf-8-sig fix.
+DONE WHEN: Risks and objective checks are confirmed for updating the footer year and README.md setup link.
 GIVEN:
-- Verified handler: src/export/csv_writer.py (not src/routes/export.py).
-- Existing test suite: tests/test_export.py runs with pytest.
+- Verified footer location: index.html line 94 (not src/components/Footer.html).
+- Verified setup doc: SETUP.md at repo root (not docs/setup.md).
 ASSUMED:
-- Adding utf-8-sig BOM will not break existing API consumers.
+- No other HTML page in the repo duplicates the 2025 footer year.
 TASK:
-- Check for hidden regressions and confirm whether pytest + header assertion is sufficient.</pre>
+- Challenge remaining assumptions and confirm whether grep verification plus git diff --stat is sufficient.</pre>
           <div class="what-happened">
-            <strong>What happened:</strong> <strong>VAL</strong> confirmed <code>utf-8-sig</code> fixes Excel while flagging
-            that we should add a regression test with accented characters and verify the response header—clearing the last <code>ASSUMED</code> item and assembling an <code>APPROVE</code> packet for Antigravity.
+            <strong>What happened:</strong> <strong>VAL</strong> (or <strong>Claude web chat</strong>) flagged that we
+            should run a quick repo-wide <code>grep</code> for <code>2025</code> across all HTML files so no second page
+            is missed, cleared the last <code>ASSUMED</code> item, returned <code>APPROVE</code>, and assembled <code>CAP-003</code> for your Executor.
           </div>
         </article>
 
         <article class="trace-card">
           <div class="trace-header">
             <div class="trace-title-group">
-              <span class="trace-step-pill">Step 3 &rarr; Paste into Antigravity (Role 4)</span>
-              <h3>Make the tiny edit and prove it passes</h3>
+              <span class="trace-step-pill">Step 3 &rarr; Paste into Executor (Antigravity / Copilot Agent)</span>
+              <h3>Apply the tiny fix and prove it with command output</h3>
             </div>
             <button id="copy-example-3" class="copy-btn copy-btn-subtle" type="button" data-copy-target="example-packet-3">Copy Step 3</button>
           </div>
           <div class="handoff-meta">
             <div class="handoff-meta-box">
-              <span class="meta-tag">1. Copy from VAL</span>
-              The <code>TRIAGE-003</code> packet assembled by <strong>VAL</strong> with regression-test and header-check steps.
+              <span class="meta-tag">1. Copy from Reviewer</span>
+              The <code>CAP-003</code> packet assembled by your <strong>Reviewer</strong> with exact steps and checks.
             </div>
             <div class="handoff-meta-box">
               <span class="meta-tag">2. Verify &amp; scrub</span>
-              Confirm <code>ASSUMED</code> is empty, your local git branch is clean, and the 3 steps under <code>TASK</code> match your plan.
+              Confirm <code>ASSUMED</code> is empty, your workspace branch is clean, and all 3 steps under <code>TASK</code> match your plan.
             </div>
             <div class="handoff-meta-box">
-              <span class="meta-tag">3. Paste into Antigravity</span>
-              <strong>Antigravity (Role 4)</strong> executes locally—then you inspect the changed lines against your assignment rubric before committing.
+              <span class="meta-tag">3. Paste into Executor</span>
+              <strong>Antigravity</strong>—or <strong>GitHub Copilot Free/Student Agent mode</strong> locally or in <strong>GitHub Codespaces</strong>—runs the fix so you can inspect changed lines before committing.
             </div>
           </div>
-          <pre id="example-packet-3">ID: TRIAGE-003
+          <pre id="example-packet-3">ID: CAP-003
 ROLE: EXECUTOR
-DONE WHEN: src/export/csv_writer.py uses utf-8-sig, tests/test_export.py covers non-ASCII rows, and pytest + git diff --stat pass.
+DONE WHEN: index.html footer reads 2026, README.md links to SETUP.md, grep shows zero stale 2025 footer strings, and git diff --stat lists only those two files.
 GIVEN:
-- Branch: fix/csv-utf8 on clean working tree.
+- Branch: fix/footer-readme on clean working tree.
 TASK:
-- Step 1: Update encoding in src/export/csv_writer.py to "utf-8-sig".
-- Step 2: Add a non-ASCII regression test in tests/test_export.py.
-- Step 3: Run pytest and git diff --stat (do not commit or push).</pre>
+- Step 1: Update footer year at index.html line 94 from 2025 to 2026.
+- Step 2: Update the setup link in README.md from docs/setup.md to SETUP.md.
+- Step 3: Run grep across HTML files and git diff --stat (do not commit or push).</pre>
           <div class="what-happened">
-            <strong>What happened (proof before commit):</strong> <strong>Antigravity</strong> returned passing <code>pytest</code>
-            output (including accented-character CSV download coverage) and a changed-file summary (<code>git diff --stat</code>) showing only
-            <code>src/export/csv_writer.py</code> and <code>tests/test_export.py</code> changed. You inspect the changed lines
-            yourself and verify them against your assignment rubric before running <code>git commit</code>.
+            <strong>What happened (proof before commit):</strong> Your <strong>Executor</strong> returned raw
+            <code>grep</code> output confirming zero leftover <code>2025</code> footer lines and a changed-file summary
+            (<code>git diff --stat</code>) showing only <code>index.html</code> and <code>README.md</code> modified. You
+            inspect the changed lines yourself and check your course rubric before running <code>git commit</code>.
           </div>
         </article>
       </div>
@@ -2076,7 +2094,7 @@ TASK:
       <div class="notice-box" role="note">
         <strong>Privacy, Credentials &amp; Course Requirements:</strong> Never paste <code>.env</code> files, API keys,
         database passwords, student IDs, or private industry-partner datasets into external AI chat tabs. Replace real
-        values with fake placeholders (like <code>study-tracker</code> above), verify finished work against your
+        values with fake placeholders (like <code>campus-events</code> above), verify finished work against your
         assessment spec yourself, and follow your course's AI-use/acknowledgment rules.
       </div>
 
@@ -2092,17 +2110,17 @@ TASK:
           <tbody>
             <tr>
               <td>AI edits files that do not exist</td>
-              <td><code>GIVEN</code> vs. <code>ASSUMED</code> split + read-only <strong>Devin</strong> verification pass</td>
+              <td><code>GIVEN</code> vs. <code>ASSUMED</code> split + read-only <strong>Planner</strong> (Devin / SWE agent) pass</td>
               <td>Verify file paths exist before approving any code edit</td>
             </tr>
             <tr>
               <td>Tiny bug fix turns into a huge messy PR</td>
-              <td>Single <code>DONE WHEN</code> condition + <strong>VAL</strong> independent review</td>
+              <td>Single <code>DONE WHEN</code> condition + <strong>Reviewer</strong> (VAL / Claude) independent check</td>
               <td>Reject packets that bundle unrelated cleanups or refactors</td>
             </tr>
             <tr>
               <td>"It works!" claims without real proof</td>
-              <td><strong>Antigravity</strong> must return raw test output and a changed-file summary (<code>git diff --stat</code>)</td>
+              <td><strong>Executor</strong> (Antigravity / Copilot Agent) must return raw test output and a changed-file summary (<code>git diff --stat</code>)</td>
               <td>Inspect the changed lines yourself, check course rules, and run <code>git commit</code></td>
             </tr>
             <tr>
