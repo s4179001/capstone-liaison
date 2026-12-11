@@ -1,0 +1,19 @@
+name: Sync Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-sync:
+    name: Verify Canonical Prompts & Copy Targets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run scripts/check-sync.sh
+        run: ./scripts/check-sync.sh
