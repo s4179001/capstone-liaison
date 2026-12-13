@@ -1436,16 +1436,15 @@
     <div class="hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Capstone Field Manual &middot; $0 Copy-Paste Workflow</p>
+          <p class="eyebrow">Human-Relayed Four-Role Workflow &middot; Pass-Focused</p>
           <h1>Use four portable AI roles like a team—without losing control of your code.</h1>
           <p class="lead">
-            Built around four reference profiles—<strong>Gemini</strong> (Coordinator), <strong>Devin</strong> (Repo
-            Planner), <strong>VAL</strong> (Independent Reviewer), and <strong>Antigravity</strong> (Executor)—and
-            portable to any free or student alternatives you already have: <strong>Gemini web chat</strong>, a
-            <strong>SWE/repo agent</strong>, <strong>Claude web chat</strong>, and <strong>GitHub Copilot Free/Student
-            Agent mode</strong> running in a local editor or inside <strong>GitHub Codespaces</strong> as a hosted
-            development environment. Each role assembles a plain-text 6-line handoff packet that you verify, scrub,
-            and paste forward.
+            Built around four portable reference profiles—<strong>Gemini</strong> (Coordinator), <strong>Devin</strong>
+            (Repo Planner), <strong>VAL</strong> (an independent chat reviewer, e.g., <strong>Claude web chat</strong>),
+            and <strong>Antigravity</strong> (a workspace executor agent, e.g., <strong>GitHub Copilot Agent mode</strong>
+            running in a local editor or inside <strong>GitHub Codespaces</strong>)—and portable to equivalent tools you
+            already have access to (such as <strong>Gemini web chat</strong> or any <strong>SWE/repo agent</strong>).
+            Each role assembles a plain-text 6-line handoff packet that you verify, scrub, and paste forward.
           </p>
 
           <div class="hero-actions">
@@ -1475,7 +1474,7 @@
               </li>
               <li>
                 <span class="verb-pill is-check">2. Verify &amp; Scrub</span>
-                Check that <code>GIVEN</code> reflects real evidence, confirm no unverified guesses reach your <strong>Executor</strong> (Antigravity / Copilot Agent), and remove any secrets or private data.
+                AI output is not evidence—the human relay checks claims against real files and raw command output to catch hallucinations and protect time. Check that <code>GIVEN</code> reflects real evidence, confirm no unverified guesses reach your <strong>Executor</strong> (Antigravity / Copilot Agent), and remove any secrets or private data.
               </li>
               <li>
                 <span class="verb-pill is-paste">3. Paste Into</span>
@@ -1591,7 +1590,7 @@ TASK:
         <div class="step-tile">
           <span class="step-num" aria-hidden="true">STEP 01</span>
           <h2 class="step-title">Start blank or supply a task</h2>
-          <p>Paste Role 1 into <strong>Gemini web chat</strong> (ref: Gemini). If you didn't include a task yet, it asks <em>"What would you like to work on?"</em>—otherwise it starts coordinating right away with a numberplate ID like <code>CAP-001</code>.</p>
+          <p>Paste Role 1 into <strong>Gemini web chat</strong> (ref: Gemini). If you didn't include a task yet, it asks <em>"What would you like to work on?"</em>—otherwise it starts coordinating right away with a "numberplate ID"—a short tracking ID in <code>XXX-000</code> format (e.g., <code>CAP-001</code>).</p>
         </div>
         <div class="step-tile">
           <span class="step-num" aria-hidden="true">STEP 02</span>
@@ -1612,27 +1611,31 @@ TASK:
         <span class="section-kicker">01 / Why Manual Relay</span>
         <h2 id="why-heading">1. Why Moving the Text Yourself Beats Automated Bot Chains</h2>
         <p class="section-intro">
-          When you are on a student budget and racing toward a sprint demo, letting AI bots talk straight to each
-          other burns credits fast and hides bad guesses inside dozens of tangled file changes. Being the person who
-          copies, verifies, and pastes each packet keeps you in complete control.
+          This workflow is built for a satisficing pass—clearing the rubric or delivery bar while bounding your time,
+          cash, and unpaid effort instead of chasing unrewarded polish. That rests on three explicit trade-offs:
+          trading marginal extra marks for reclaimed time, treating every AI claim as a potential hallucination until
+          verified against real files or command output, and treating tool spend as a bounded input toward concrete
+          deliverables rather than chasing "$0" absolutes or unmediated bot chains. Because each role assembles its
+          own 6-line packet against one objective <code>DONE WHEN</code> condition, your manual relay effort stays
+          bounded even across <code>REVISE</code> loops.
         </p>
       </div>
 
       <div class="compare-grid">
         <div class="compare-card">
-          <h3>Automated Multi-Bot Tools <span class="tag-label">&times; Hidden Risk</span></h3>
+          <h3>Automated Multi-Bot Chains <span class="tag-label">&times; Unbounded Risk</span></h3>
           <ul>
-            <li>Usually require paid API keys or monthly automation subscriptions.</li>
-            <li>One guessed filename turns into ten broken edits before you see it.</li>
-            <li>Hard to explain why code changed when your tutor asks during a demo.</li>
+            <li>Unmediated bot-to-bot loops burn API credits, quotas, and wall-clock time without a stop gate.</li>
+            <li>One hallucinated filename or assumption cascades into dozens of tangled edits before you see them.</li>
+            <li>Hard to bound scope or explain why code changed when a tutor, reviewer, or client asks during a demo.</li>
           </ul>
         </div>
         <div class="compare-card is-recommended">
-          <h3>You Moving the Text Yourself <span class="tag-label">&check; Student-Safe</span></h3>
+          <h3>You Moving the Text Yourself <span class="tag-label">&check; Bounded &amp; Verifiable</span></h3>
           <ul>
-            <li>$0 extra cost using reference tools (Gemini, Devin, VAL, Antigravity) or free/student tiers (Gemini web chat, a SWE/repo agent, Claude web chat, and GitHub Copilot Free/Student Agent mode locally or in GitHub Codespaces).</li>
-            <li>You check guesses against real files before a single line is changed.</li>
-            <li>You decide when to stop and check every change against your course rubric.</li>
+            <li>Treat tool and spend choices as bounded inputs—run the four roles on whichever equivalent chat or agent tools you already have (reference profiles: Gemini, Devin, VAL, Antigravity, or alternatives like Gemini web chat, a SWE/repo agent, Claude web chat, and GitHub Copilot Agent mode locally or in GitHub Codespaces).</li>
+            <li>Treat AI output as unverified until checked against real repo files and raw CLI output, stopping hallucinations before a single line is edited.</li>
+            <li>Sender-assembled 6-line packets and a single <code>DONE WHEN</code> condition cap manual relay effort across <code>REVISE</code> loops, so you stop once the pass bar and course rubric are met instead of burning unpaid hours on polish.</li>
           </ul>
         </div>
       </div>
@@ -1783,11 +1786,15 @@ TASK:
         <h2 id="setup-heading">2. Set Up Your Four Portable Roles</h2>
         <p class="section-intro">
           Use the top-of-page <a href="#init-pack">Copy to Initialize</a> button to configure all four roles at once,
-          or copy an individual profile below. <strong>Gemini</strong>, <strong>Devin</strong>, <strong>VAL</strong>,
-          and <strong>Antigravity</strong> are our reference profiles—students on free tiers can run the exact same
-          prompts in <strong>Gemini web chat</strong>, any <strong>SWE/repo agent</strong>, <strong>Claude web chat</strong>,
-          and <strong>GitHub Copilot Free/Student Agent mode</strong> in a local editor or inside <strong>GitHub Codespaces</strong>
-          as a hosted development environment.
+          or copy an individual profile below. The four reference profiles are generic role slots—a
+          <strong>Coordinator</strong> (<strong>Gemini</strong>) for framing and routing packets, a read-only
+          <strong>Repo Planner</strong> (<strong>Devin</strong>) for grounding against real files, an
+          <strong>Independent Reviewer</strong> (<strong>VAL</strong>) for separate risk critique, and a
+          <strong>Workspace Executor</strong> (<strong>Antigravity</strong>) for applying approved edits and running
+          checks. Whether you are a capstone team working against a course rubric and tutor demo or a solo builder,
+          you can run the exact same prompts in equivalent chat or agent tools—such as <strong>Gemini web chat</strong>,
+          any <strong>SWE/repo agent</strong>, <strong>Claude web chat</strong>, and <strong>GitHub Copilot Agent mode</strong>
+          in a local editor or inside <strong>GitHub Codespaces</strong> as a hosted development environment.
         </p>
       </div>
 
@@ -1810,8 +1817,9 @@ TASK:
           </div>
           <p>
             Asks <em>"What would you like to work on?"</em> only when you open an empty chat without a task—otherwise
-            coordinates your supplied task immediately, assigning a numberplate ID (<code>XXX-000</code>, e.g.,
-            <code>CAP-001</code>) and splitting <code>GIVEN</code> facts from <code>ASSUMED</code> guesses.
+            coordinates your supplied task immediately, assigning a "numberplate ID" (a short tracking ID in
+            <code>XXX-000</code> format, e.g., <code>CAP-001</code>) and splitting <code>GIVEN</code> facts from
+            <code>ASSUMED</code> guesses.
           </p>
           <div class="next-action">
             <strong>Which tool to open next:</strong> Copy its plain-text packet &rarr; verify facts &rarr; paste into <strong>Planner (Devin / SWE agent)</strong> if paths are unverified, or <strong>Executor (Antigravity / Copilot Agent)</strong> once <code>ASSUMED</code> is empty.
@@ -2092,10 +2100,12 @@ TASK:
       </div>
 
       <div class="notice-box" role="note">
-        <strong>Privacy, Credentials &amp; Course Requirements:</strong> Never paste <code>.env</code> files, API keys,
-        database passwords, student IDs, or private industry-partner datasets into external AI chat tabs. Replace real
-        values with fake placeholders (like <code>campus-events</code> above), verify finished work against your
-        assessment spec yourself, and follow your course's AI-use/acknowledgment rules.
+        <strong>Privacy, Data Egress &amp; Course Requirements:</strong> By design, the plain-text prompts and
+        handoff packets you copy leave your machine when pasted into external AI chat tabs and hosted agents—so treat
+        every packet as outbound text. Never paste <code>.env</code> files, API keys, credentials, database passwords,
+        student IDs, or private industry-partner datasets into external tabs; replace sensitive details with synthetic
+        placeholders (like <code>campus-events</code> above), verify finished work against your assessment spec
+        yourself, and follow your course's AI-use/acknowledgment rules.
       </div>
 
       <div class="table-wrap" tabindex="0" role="region" aria-label="Common traps and guardrails">
@@ -2127,6 +2137,11 @@ TASK:
               <td>Leaking API tokens or client data</td>
               <td>Synthetic placeholders across all five repository templates</td>
               <td>Scrub secrets and private data before pasting into any tool</td>
+            </tr>
+            <tr>
+              <td>A tool hits a quota cap or goes unavailable mid-task</td>
+              <td>Role prompts and 6-line plain-text packets are tool-portable—swap in any equivalent chat or workspace agent without restarting from scratch</td>
+              <td>Paste the current role prompt and latest verified packet into an alternate tool and resume from the last confirmed <code>GIVEN</code> state</td>
             </tr>
           </tbody>
         </table>
