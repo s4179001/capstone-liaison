@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Capstone Liaison — Copy-Paste AI Teamwork for Capstone Students</title>
-  <meta name="description" content="Use four portable AI roles (reference profiles: Gemini, Devin, VAL, Antigravity — or any equivalent chat tab, repo inspector, and coding agent) without losing control of your capstone repo." />
+  <title>Capstone Liaison — A Human-Relayed AI Workflow Experiment</title>
+  <meta name="description" content="A documented experiment: four portable AI roles relayed by hand through plain-text packets—built for a capstone, published as a portfolio artifact." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4f6c'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h7' stroke='%23f6f4ef' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='22.5' cy='21' r='2.5' fill='%23e2b857'/%3E%3C/svg%3E" />
   <script>document.documentElement.classList.replace("no-js", "js");</script>
   <style>
@@ -1436,10 +1436,11 @@
     <div class="hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Human-Relayed Four-Role Workflow &middot; Pass-Focused</p>
-          <h1>Use four portable AI roles like a team—without losing control of your code.</h1>
+          <p class="eyebrow">A Documented Workflow Experiment &middot; Human-Relayed Four Roles</p>
+          <h1>Four AI roles, one human relay—an experiment in keeping control of your code.</h1>
           <p class="lead">
-            Built around four portable reference profiles—<strong>Gemini</strong> (Coordinator), <strong>Devin</strong>
+            This page documents a workflow experiment built for a capstone project and published as a portfolio
+            artifact—not a universal recommendation. Built around four portable reference profiles—<strong>Gemini</strong> (Coordinator), <strong>Devin</strong>
             (Repo Planner), <strong>VAL</strong> (an independent chat reviewer, e.g., <strong>Claude web chat</strong>),
             and <strong>Antigravity</strong> (a workspace executor agent, e.g., <strong>GitHub Copilot Agent mode</strong>
             running in a local editor or inside <strong>GitHub Codespaces</strong>)—and portable to equivalent tools you
@@ -1453,7 +1454,7 @@
             <a class="btn-link" href="https://github.com/s4179001/capstone-liaison">Templates on GitHub &nearr;</a>
           </div>
 
-          <div class="hero-ledger" role="note" aria-label="Key benefits for students">
+          <div class="hero-ledger" role="note" aria-label="Key properties">
             <span><i class="ledger-dot" aria-hidden="true"></i>4 Portable Role Profiles</span>
             <span><i class="ledger-dot" aria-hidden="true"></i>Local or Codespaces Ready</span>
             <span><i class="ledger-dot" aria-hidden="true"></i>Rubric-Checked Commits</span>
@@ -1496,7 +1497,9 @@
               (<strong>Gemini</strong>, <strong>Devin</strong>, <strong>VAL</strong>, <strong>Antigravity</strong>)
               or their category equivalents (any <strong>chat tab</strong>, any <strong>read-only repo inspector</strong>,
               a <strong>different-model reviewer</strong> or human teammate, and any <strong>coding agent</strong> or
-              manual edits)—or copy individual role cards in <a href="#setup">Section 2</a>.
+              manual edits)—or copy individual role cards in <a href="#setup">Section 2</a>. The pack is a reference
+              bundle—paste each <code>=== ROLE n ===</code> section into its own separate tab; the roles never share a
+              session.
             </p>
           </div>
           <div class="init-actions">
@@ -1506,7 +1509,7 @@
         <details class="prompt-preview init-preview">
           <summary>Preview complete initialization pack (all 4 roles verbatim)</summary>
           <pre id="prompt-init-all">CAPSTONE LIAISON — FOUR-ROLE INITIALIZATION PACK
-Paste this pack to set up the four-role human-relayed workflow (each role is a category; portable to equivalent tools). Each role follows its profile below and emits plain-text packets.
+Split this pack by role—paste each === ROLE n === section into a separate tab to set up the four-role human-relayed workflow (each role is a category; portable to equivalent tools). Each role follows its profile below and emits plain-text packets.
 
 === ROLE 1: COORDINATOR ===
 <span id="prompt-role-1"><!-- CANONICAL:01-coordinator -->You act as the **Central Coordinator** in a human-relayed four-role workflow.
@@ -1611,13 +1614,13 @@ TASK:
         <span class="section-kicker">01 / Why Manual Relay</span>
         <h2 id="why-heading">1. Why Moving the Text Yourself Beats Automated Bot Chains</h2>
         <p class="section-intro">
-          This workflow is built for a satisficing pass—clearing the rubric or delivery bar while bounding your time,
-          cash, and unpaid effort instead of chasing unrewarded polish. That rests on three explicit trade-offs:
-          trading marginal extra marks for reclaimed time, treating every AI claim as a potential hallucination until
-          verified against real files or command output, and treating tool spend as a bounded input toward concrete
-          deliverables rather than chasing "$0" absolutes or unmediated bot chains. Six-line packets bound the effort of each relay and one objective
+          This workflow was built to pass a capstone without burning unlimited time, money, or unpaid effort. It rests
+          on three trade-offs: accept a solid pass instead of chasing extra marks, treat every AI claim as a guess until
+          checked against real files or command output, and treat tool spend as a limited budget aimed at finished
+          work—not a promise of "$0". Six-line packets bound the effort of each relay and one objective
           <code>DONE WHEN</code> condition bounds scope, but <code>REVISE</code> loops are uncapped unless you cap
-          them: stop and re-plan after 2 <code>REVISE</code> cycles on the same step.
+          them: stop and re-plan after 2 <code>REVISE</code> cycles on the same step—a discipline you enforce yourself;
+          no prompt caps the loop for you.
         </p>
         <p class="section-intro">
           <strong>Scope:</strong> the four-role relay is built for multi-file changes where unverified guesses
@@ -1637,7 +1640,7 @@ TASK:
         <div class="compare-card is-recommended">
           <h3>You Moving the Text Yourself <span class="tag-label">&check; Bounded &amp; Verifiable</span></h3>
           <ul>
-            <li>Treat tool and spend choices as bounded inputs—run the four roles on whichever equivalent chat or agent tools you already have (any chat tab, any read-only repo inspector, a different-model reviewer or human teammate, and any coding agent or manual edits plus local tests).</li>
+            <li>Treat tool spend as a limited budget—run the four roles on whichever equivalent chat or agent tools you already have (any chat tab, any read-only repo inspector, a different-model reviewer or human teammate, and any coding agent or manual edits plus local tests).</li>
             <li>Treat AI output as unverified until checked against real repo files and raw CLI output, stopping hallucinations before a single line is edited.</li>
             <li>Sender-assembled 6-line packets bound per-relay effort and a single <code>DONE WHEN</code> condition bounds scope; cap <code>REVISE</code> loops yourself (stop and re-plan after 2 cycles on the same step) so you stop once the pass bar and course rubric are met instead of burning unpaid hours on polish.</li>
           </ul>

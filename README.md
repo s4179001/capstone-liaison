@@ -1,11 +1,11 @@
 # Capstone Liaison
 
-**Use four portable AI roles like a coordinated engineering team—without paid automation tools or losing control of your code.**
+**A documented experiment: four portable AI roles relayed by hand like a coordinated engineering team—without paid automation tools or losing control of your code.**
 
 Live guide: [https://rabell.me/capstone-liaison/](https://rabell.me/capstone-liaison/)
 
 ## What This Is
-A practical, human-relayed copy-paste workflow for capstone teams. **The golden rule: you move the text; the roles do not talk to each other.** Instead of paying for automated multi-bot tools—or letting AI sessions pass unverified guesses straight into ten broken files—you keep four separate role workspaces open, let each role assemble a plain-text 6-line handoff packet for the next role, verify and scrub every packet yourself, and check finished changes against your assignment rubric before running `git commit`.
+This repo documents a workflow experiment built for a capstone project and published as a portfolio artifact. A practical, human-relayed copy-paste workflow for capstone teams. **The golden rule: you move the text; the roles do not talk to each other.** Instead of paying for automated multi-bot tools—or letting AI sessions pass unverified guesses straight into ten broken files—you keep four separate role workspaces open, let each role assemble a plain-text 6-line handoff packet for the next role, verify and scrub every packet yourself, and check finished changes against your assignment rubric before running `git commit`.
 
 ## Reference Profiles & Alternatives
 The four prompts in `templates/` are tool-agnostic role profiles; the example tools below are only illustrations, and any tool in the same category works:
@@ -47,4 +47,4 @@ Active capstone and personal project repositories remain private to protect secu
 MIT License — free to fork, modify, and adapt for coursework or personal projects.
 
 ## Last Verified
-- **2026-12-10:** Advisory harness profiles, conditional Coordinator opener (`XXX-000` IDs), portable tool guidance (including GitHub Copilot in Codespaces), newcomer dry run, `./scripts/check-sync.sh`, and hosted CI verified.
+- **2026-12-13:** Documented-experiment reframing pass (`index.html` and `README.md`), advisory harness profiles, conditional Coordinator opener (`XXX-000` IDs), portable tool guidance, newcomer dry run, `./scripts/check-sync.sh`, and hosted CI verified.
