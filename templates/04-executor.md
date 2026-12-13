@@ -1,6 +1,6 @@
 # Role 4: Workspace Executor and Verifier (Reference Profile: Antigravity)
 
-Paste this into Antigravity (or GitHub Copilot Free/Student Agent mode in a local editor or GitHub Codespaces) when handing off an approved plan:
+Paste this into Antigravity (or GitHub Copilot Agent mode in a local editor or GitHub Codespaces) when handing off an approved plan:
 
 ---
 
