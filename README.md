@@ -8,23 +8,23 @@ Live guide: [https://rabell.me/capstone-liaison/](https://rabell.me/capstone-lia
 A practical, human-relayed copy-paste workflow for capstone teams. **The golden rule: you move the text; the roles do not talk to each other.** Instead of paying for automated multi-bot tools—or letting AI sessions pass unverified guesses straight into ten broken files—you keep four separate role workspaces open, let each role assemble a plain-text 6-line handoff packet for the next role, verify and scrub every packet yourself, and check finished changes against your assignment rubric before running `git commit`.
 
 ## Reference Profiles & Alternatives
-**Gemini**, **Devin**, **VAL**, and **Antigravity** are the four reference profiles in `templates/`, and every prompt is portable to equivalent tools you already have access to:
-- **Role 1 — Coordinator (`01-coordinator.md` | Ref: Gemini | Alt: Gemini web chat):** Conditional opener—asks `"What would you like to work on?"` only when neither the current message nor available conversation supplies an actionable task; otherwise begins coordinating immediately. Splits verified facts (`GIVEN`) from unverified guesses (`ASSUMED`), assigns numberplate IDs (`XXX-000`, e.g., `CAP-001`), and routes steps between Planner, Reviewer, and Executor.
-- **Role 2 — Repository Grounding & Planner (`02-grounding-planner.md` | Ref: Devin | Alt: SWE/repo agent):** Inspects repository state read-only first, checks every `ASSUMED` premise against real branches/files/tests, flags mismatches immediately, and moves verified facts into `GIVEN`.
-- **Role 3 — Independent Reviewer (`03-reviewer.md` | Ref: VAL | Alt: Claude web chat):** Challenges weak assumptions, flags non-specialist jargon, validates objective `DONE WHEN` test gates, and returns an `APPROVE` or `REVISE` verdict.
-- **Role 4 — Workspace Executor & Verifier (`04-executor.md` | Ref: Antigravity | Alt: GitHub Copilot Agent mode locally or inside GitHub Codespaces):** Runs inside a local editor or a hosted development environment such as **GitHub Codespaces**, applies only pre-approved `TASK` steps, prints raw verification command outputs and a `git diff --stat` changed-file summary, and stops on unexpected state.
+The four prompts in `templates/` are tool-agnostic role profiles; the example tools below are only illustrations, and any tool in the same category works:
+- **Role 1 — Coordinator (`01-coordinator.md` | any chat tab, e.g., Gemini, Claude, or ChatGPT web chat):** Conditional opener—asks `"What would you like to work on?"` only when neither the current message nor available conversation supplies an actionable task; otherwise begins coordinating immediately. Splits verified facts (`GIVEN`) from unverified guesses (`ASSUMED`), assigns numberplate IDs (`XXX-000`, e.g., `CAP-001`), and routes steps between Planner, Reviewer, and Executor.
+- **Role 2 — Repository Grounding & Planner (`02-grounding-planner.md` | any read-only repo inspector, e.g., Devin, Copilot ask mode, or pasted `grep`/`git status` snippets):** Inspects repository state read-only first, checks every `ASSUMED` premise against real branches/files/tests, flags mismatches immediately, and moves verified facts into `GIVEN`.
+- **Role 3 — Independent Reviewer (`03-reviewer.md` | a different model family than the Planner, e.g., Claude web chat, or a human teammate):** Challenges weak assumptions, flags non-specialist jargon, validates objective `DONE WHEN` test gates, and returns an `APPROVE` or `REVISE` verdict.
+- **Role 4 — Workspace Executor & Verifier (`04-executor.md` | any coding agent, e.g., Antigravity or GitHub Copilot Agent mode, or manual edits plus local test runs):** Runs inside a local editor or a hosted development environment such as **GitHub Codespaces**, applies only pre-approved `TASK` steps, prints raw verification command outputs and a `git diff --stat` changed-file summary, and stops on unexpected state.
 - **6-Line Handoff Packet Format (`05-handoff-packet.txt`):** Blank field layout (`ID`, `ROLE`, `DONE WHEN`, `GIVEN`, `ASSUMED`, `TASK`) that each role assembles in outgoing replies.
 
 All four role profiles instruct the sending tool to assemble ready-to-paste outgoing packets as plain text (or 4-space indented lines) with **no triple-backtick code blocks**, so you can copy, verify, scrub secrets, and paste forward without unwrapping markdown formatting.
 
 ## Repository Layout
-- `index.html` — Interactive guide featuring a top-of-page **Copy to Initialize** pack (embedding all four canonical prompt bodies verbatim inside documented HTML extraction markers), role cards framing Gemini/Devin/VAL/Antigravity alongside equivalent-tool alternatives (including GitHub Copilot in Codespaces), a decision guide, and a 2-minute newcomer dry run (`CAP-001`–`CAP-003`).
+- `index.html` — Interactive guide featuring a top-of-page **Copy to Initialize** pack (embedding all four canonical prompt bodies verbatim inside documented HTML extraction markers), role cards framing each role by category with example tools, a decision guide, and a newcomer dry run (`CAP-001`–`CAP-003`).
 - `templates/` — Canonical source files for the four advisory harness profiles (`01-coordinator.md` through `04-executor.md`) and `05-handoff-packet.txt`.
 - `scripts/check-sync.sh` — Verification gate checking verbatim parity, copy-target uniqueness, and first-time-user payload length headroom.
 - `.github/workflows/sync-check.yml` — GitHub Actions workflow running `./scripts/check-sync.sh` on every `push` and `pull_request`.
 
-## Start in 3 Minutes
-1. **Open the live guide or fork this repo** and open four separate sessions for Coordinator, Planner, Reviewer, and Executor (reference profiles: Gemini, Devin, VAL, Antigravity; equivalent alternatives: Gemini web chat, a SWE/repo agent, Claude web chat, and GitHub Copilot Agent mode locally or in GitHub Codespaces).
+## Start
+1. **Open the live guide or fork this repo** and open four separate sessions for Coordinator, Planner, Reviewer, and Executor (any chat tab; any read-only repo inspector; a different-model reviewer or human teammate; any coding agent, or manual edits plus local tests).
 2. **Click _Copy to Initialize_** at the top of the live guide (or copy individual prompts from `templates/01-coordinator.md` through `templates/04-executor.md`) to set up each tool with its matching profile.
 3. **Verify, scrub, and relay each sender-assembled packet**—confirm `GIVEN` matches real evidence, ensure `ASSUMED` is cleared before pasting to your Executor, strip any secrets or private data, and remember that AI approval is never academic approval.
 
@@ -47,4 +47,4 @@ Active capstone and personal project repositories remain private to protect secu
 MIT License — free to fork, modify, and adapt for coursework or personal projects.
 
 ## Last Verified
-- **2026-12-10:** Advisory harness profiles, conditional Coordinator opener (`XXX-000` IDs), portable tool guidance (including GitHub Copilot in Codespaces), 2-minute newcomer dry run, `./scripts/check-sync.sh`, and hosted CI verified.
+- **2026-12-10:** Advisory harness profiles, conditional Coordinator opener (`XXX-000` IDs), portable tool guidance (including GitHub Copilot in Codespaces), newcomer dry run, `./scripts/check-sync.sh`, and hosted CI verified.
